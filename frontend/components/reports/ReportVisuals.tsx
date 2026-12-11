@@ -20,7 +20,7 @@ export function CompletionTrendChart({
 }) {
   if (data.length === 0) {
     return (
-      <div className="rounded-lg bg-slate-50 p-5 text-center text-xs text-slate-500">
+      <div className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-5 text-center text-xs text-[#6E7F91]">
         {emptyLabel}
       </div>
     );
@@ -31,13 +31,13 @@ export function CompletionTrendChart({
 
   return (
     <div className="space-y-2.5">
-      <div className="flex items-center gap-4 text-[11px] text-slate-500">
+      <div className="flex items-center gap-4 text-[11px] text-[#6E7F91]">
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-sky-200 border border-sky-400" />
+          <span className="h-2.5 w-2.5 rounded-sm border border-[#A7C4DF] bg-[#CFE0F0]" />
           Total Runs
         </span>
         <span className="inline-flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-sm bg-emerald-600" />
+          <span className="h-2.5 w-2.5 rounded-sm bg-[#2E8B68]" />
           Completed / Submitted
         </span>
       </div>
@@ -48,19 +48,19 @@ export function CompletionTrendChart({
             day.totalRuns > 0 ? Math.round((day.completedRuns / maxRuns) * 100) : 0;
           return (
             <div key={day.date} className="space-y-0.5 text-xs">
-              <div className="flex items-center justify-between text-slate-600">
+              <div className="flex items-center justify-between text-[#4E6073]">
                 <span className="font-mono text-[11px]">{day.date}</span>
                 <span>
                   {day.completedRuns}/{day.totalRuns} completed
                 </span>
               </div>
-              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="relative h-2.5 w-full overflow-hidden rounded-full bg-[#EDF3EF]">
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-sky-200"
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#CFE0F0]"
                   style={{ width: `${totalPct}%` }}
                 />
                 <div
-                  className="absolute inset-y-0 left-0 rounded-full bg-emerald-600"
+                  className="absolute inset-y-0 left-0 rounded-full bg-[#2E8B68]"
                   style={{ width: `${completedPct}%` }}
                 />
               </div>
@@ -130,12 +130,12 @@ export function ScoreTrendChart({
         })}
 
         {pctPoints.length > 1 && (
-          <path d={pathD} fill="none" stroke="#0284c7" strokeWidth="2.5" strokeLinejoin="round" />
+          <path d={pathD} fill="none" stroke="#2E8B68" strokeWidth="2.5" strokeLinejoin="round" />
         )}
 
         {pctPoints.map((pt, i) => (
           <g key={pt.submissionId}>
-            <circle cx={xPos(i)} cy={yPos(pt.pct)} r="4.5" fill="#0369a1" stroke="#fff" strokeWidth="1.5" />
+            <circle cx={xPos(i)} cy={yPos(pt.pct)} r="4.5" fill="#2E8B68" stroke="#fff" strokeWidth="1.5" />
             <text
               x={xPos(i)}
               y={yPos(pt.pct) - 8}
@@ -186,7 +186,7 @@ export function SubjectPerformanceBars({
 }) {
   if (items.length === 0) {
     return (
-      <div className="rounded-lg bg-slate-50 p-5 text-center text-xs text-slate-500">
+      <div className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-5 text-center text-xs text-[#6E7F91]">
         No subject metrics recorded for the selected filters.
       </div>
     );
@@ -196,20 +196,26 @@ export function SubjectPerformanceBars({
     <div className="space-y-3">
       {items.map((row) => {
         const rate = row.totalRuns > 0 ? Math.round((row.completedRuns / row.totalRuns) * 100) : 0;
+        const barColor =
+          row.subject === 'physics'
+            ? 'bg-[#555288]'
+            : row.subject === 'chemistry'
+              ? 'bg-[#3D759B]'
+              : 'bg-[#2E8B68]';
         return (
           <div key={row.subject} className="space-y-1">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-              <span className="font-semibold capitalize text-slate-800">{row.subject}</span>
-              <span className="text-slate-600">
+              <span className="font-semibold capitalize text-[#1B2838]">{row.subject}</span>
+              <span className="text-[#4E6073]">
                 {row.completedRuns}/{row.totalRuns} completed ({rate}%)
                 {row.avgScore !== null && row.avgScore !== undefined
                   ? ` · Avg Score: ${row.avgScore}%`
                   : ''}
               </span>
             </div>
-            <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+            <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EDF3EF]">
               <div
-                className="h-full rounded-full bg-sky-600 transition-all duration-300"
+                className={`h-full rounded-full transition-all duration-300 ${barColor}`}
                 style={{ width: `${rate}%` }}
               />
             </div>
@@ -248,18 +254,18 @@ export function ReportFilterBar({
   exportDisabledReason?: string;
 }) {
   return (
-    <div className="space-y-2 rounded-xl border border-slate-200 bg-white p-3.5 shadow-sm">
+    <div className="space-y-2 rounded-2xl border border-[#E1EAE4] bg-white p-4 shadow-[0_4px_20px_-6px_rgba(22,42,35,0.05)]">
       <div className="flex flex-wrap items-end gap-3">
         {classes && (
           <div className="min-w-[160px] flex-1 space-y-1">
-            <label htmlFor="rf-class" className="block text-[11px] font-semibold uppercase text-slate-500">
+            <label htmlFor="rf-class" className="block text-[11px] font-semibold uppercase text-[#6E7F91]">
               Class
             </label>
             <select
               id="rf-class"
               value={filters.classId}
               onChange={(e) => onChange({ ...filters, classId: e.target.value })}
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+              className="vsl-input h-9 w-full px-2.5 text-sm"
             >
               <option value="">All Classes</option>
               {classes.map((cls) => (
@@ -273,14 +279,14 @@ export function ReportFilterBar({
 
         {schools && (
           <div className="min-w-[170px] flex-1 space-y-1">
-            <label htmlFor="rf-school" className="block text-[11px] font-semibold uppercase text-slate-500">
+            <label htmlFor="rf-school" className="block text-[11px] font-semibold uppercase text-[#6E7F91]">
               School
             </label>
             <select
               id="rf-school"
               value={filters.schoolId ?? ''}
               onChange={(e) => onChange({ ...filters, schoolId: e.target.value })}
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+              className="vsl-input h-9 w-full px-2.5 text-sm"
             >
               <option value="">All Schools</option>
               {schools.map((sc) => (
@@ -293,14 +299,14 @@ export function ReportFilterBar({
         )}
 
         <div className="min-w-[140px] flex-1 space-y-1">
-          <label htmlFor="rf-subject" className="block text-[11px] font-semibold uppercase text-slate-500">
+          <label htmlFor="rf-subject" className="block text-[11px] font-semibold uppercase text-[#6E7F91]">
             Subject
           </label>
           <select
             id="rf-subject"
             value={filters.subject}
             onChange={(e) => onChange({ ...filters, subject: e.target.value as LabSubject | '' })}
-            className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+            className="vsl-input h-9 w-full px-2.5 text-sm"
           >
             <option value="">All Subjects</option>
             <option value="physics">Physics</option>
@@ -310,7 +316,7 @@ export function ReportFilterBar({
         </div>
 
         <div className="min-w-[140px] flex-1 space-y-1">
-          <label htmlFor="rf-start" className="block text-[11px] font-semibold uppercase text-slate-500">
+          <label htmlFor="rf-start" className="block text-[11px] font-semibold uppercase text-[#6E7F91]">
             From Date
           </label>
           <input
@@ -318,12 +324,12 @@ export function ReportFilterBar({
             type="date"
             value={filters.startDate}
             onChange={(e) => onChange({ ...filters, startDate: e.target.value })}
-            className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+            className="vsl-input h-9 w-full px-2.5 text-sm"
           />
         </div>
 
         <div className="min-w-[140px] flex-1 space-y-1">
-          <label htmlFor="rf-end" className="block text-[11px] font-semibold uppercase text-slate-500">
+          <label htmlFor="rf-end" className="block text-[11px] font-semibold uppercase text-[#6E7F91]">
             To Date
           </label>
           <input
@@ -331,7 +337,7 @@ export function ReportFilterBar({
             type="date"
             value={filters.endDate}
             onChange={(e) => onChange({ ...filters, endDate: e.target.value })}
-            className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800"
+            className="vsl-input h-9 w-full px-2.5 text-sm"
           />
         </div>
 
@@ -358,7 +364,7 @@ export function ReportFilterBar({
         </div>
       </div>
       {exportDisabledReason && (
-        <p className="text-[11px] text-amber-700">{exportDisabledReason}</p>
+        <p className="text-[11px] text-[#965222]">{exportDisabledReason}</p>
       )}
     </div>
   );

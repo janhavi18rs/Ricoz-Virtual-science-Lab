@@ -71,7 +71,7 @@ export default function StudentDashboardPage() {
           </Button>
           <Link
             href="/student/experiments"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-sky-600 px-3 text-xs font-medium text-white hover:bg-sky-700"
+            className="inline-flex h-9 items-center gap-1.5 rounded-xl bg-[#2E8B68] px-3.5 text-xs font-semibold text-white shadow-[0_2px_10px_-2px_rgba(46,139,104,0.38)] transition-colors hover:bg-[#247154]"
           >
             <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
             Explore Labs
@@ -95,48 +95,48 @@ export default function StudentDashboardPage() {
             <CardContent className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-sm font-semibold text-slate-900">
+                  <h2 className="text-sm font-semibold text-[#1B2838]">
                     Your Learning Progress
                   </h2>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Enrolled in {data.totals.enrolledClasses} active class
                     {data.totals.enrolledClasses === 1 ? '' : 'es'}
                   </p>
                 </div>
-                <span className="text-sm font-bold text-sky-700">
+                <span className="rounded-full border border-[#CAE2D5] bg-[#EAF5F0] px-3 py-1 text-xs font-bold text-[#1F644A]">
                   {data.totals.completionRate}% Assignments Completed
                 </span>
               </div>
 
-              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
+              <div className="h-3 w-full overflow-hidden rounded-full bg-[#EDF3EF]">
                 <div
-                  className="h-full rounded-full bg-sky-600 transition-all"
+                  className="h-full rounded-full bg-[#2E8B68] transition-all"
                   style={{ width: `${data.totals.completionRate}%` }}
                 />
               </div>
 
               <div className="grid gap-3 pt-1 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg bg-slate-50 p-3">
-                  <p className="text-xs text-slate-500">Assigned Experiments</p>
-                  <p className="mt-0.5 text-xl font-bold text-slate-900">
+                <div className="rounded-xl border border-[#CFE0F0] bg-[#EDF4FA] p-3.5">
+                  <p className="text-xs font-medium text-[#2F5D7D]">Assigned Experiments</p>
+                  <p className="mt-0.5 text-xl font-bold text-[#1B2838]">
                     {data.totals.assignedExperiments}
                   </p>
                 </div>
-                <div className="rounded-lg bg-amber-50 p-3">
-                  <p className="text-xs text-amber-700">Pending Activities</p>
-                  <p className="mt-0.5 text-xl font-bold text-amber-900">
+                <div className="rounded-xl border border-[#F3D9C3] bg-[#FDF2EA] p-3.5">
+                  <p className="text-xs font-medium text-[#965222]">Pending Activities</p>
+                  <p className="mt-0.5 text-xl font-bold text-[#7A3F15]">
                     {data.totals.pendingActivities}
                   </p>
                 </div>
-                <div className="rounded-lg bg-emerald-50 p-3">
-                  <p className="text-xs text-emerald-700">Completed Labs</p>
-                  <p className="mt-0.5 text-xl font-bold text-emerald-900">
+                <div className="rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] p-3.5">
+                  <p className="text-xs font-medium text-[#1F644A]">Completed Labs</p>
+                  <p className="mt-0.5 text-xl font-bold text-[#154A36]">
                     {data.totals.completedExperiments}
                   </p>
                 </div>
-                <div className="rounded-lg bg-indigo-50 p-3">
-                  <p className="text-xs text-indigo-700">Teacher Reviewed</p>
-                  <p className="mt-0.5 text-xl font-bold text-indigo-900">
+                <div className="rounded-xl border border-[#DBD8F2] bg-[#F0EFFA] p-3.5">
+                  <p className="text-xs font-medium text-[#464373]">Teacher Reviewed</p>
+                  <p className="mt-0.5 text-xl font-bold text-[#2F2D54]">
                     {data.totals.reviewedExperiments}
                   </p>
                 </div>
@@ -150,13 +150,13 @@ export default function StudentDashboardPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Assigned &amp; Pending Activities</CardTitle>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Experiments assigned by your teachers
                   </p>
                 </div>
                 <Link
                   href="/student/progress"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-semibold text-[#247154] hover:underline"
                 >
                   View All &rarr;
                 </Link>
@@ -168,15 +168,15 @@ export default function StudentDashboardPage() {
                     description="Browse the Experiment Catalogue to practice Physics, Chemistry, and Biology simulations."
                   />
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.assignedExperiments.map((item) => (
                       <li
                         key={item.assignmentId}
                         className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="truncate font-semibold text-slate-900">{item.title}</p>
-                          <p className="mt-0.5 text-slate-500">
+                          <p className="truncate font-semibold text-[#1B2838]">{item.title}</p>
+                          <p className="mt-0.5 text-[#6E7F91]">
                             {item.classInfo?.name ?? 'Class'} &middot;{' '}
                             {item.experiment?.title ?? 'Experiment'}
                             {item.dueDate
@@ -199,7 +199,7 @@ export default function StudentDashboardPage() {
                             item.progressState === 'in_progress' ? (
                               <Link
                                 href={`/student/player/${item.experiment._id}?assignmentId=${item.assignmentId}`}
-                                className="inline-flex h-7 items-center gap-1 rounded-lg bg-sky-600 px-2.5 text-xs font-medium text-white hover:bg-sky-700"
+                                className="inline-flex h-8 items-center gap-1 rounded-xl bg-[#2E8B68] px-3 text-xs font-semibold text-white hover:bg-[#247154]"
                               >
                                 <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
                                 {item.progressState === 'in_progress' ? 'Continue' : 'Start'}
@@ -207,7 +207,7 @@ export default function StudentDashboardPage() {
                             ) : (
                               <Link
                                 href="/student/progress"
-                                className="inline-flex h-7 items-center rounded-lg border border-slate-300 bg-white px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                                className="inline-flex h-8 items-center rounded-xl border border-[#D5E1DA] bg-white px-3 text-xs font-medium text-[#1B2838] hover:bg-[#F5F9F7]"
                               >
                                 View
                               </Link>
@@ -225,13 +225,13 @@ export default function StudentDashboardPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Completed &amp; Recent Lab Activity</CardTitle>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Your latest lab sessions and teacher reviews
                   </p>
                 </div>
                 <Link
                   href="/student/progress"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-semibold text-[#247154] hover:underline"
                 >
                   Feedback &amp; Scores &rarr;
                 </Link>
@@ -243,26 +243,26 @@ export default function StudentDashboardPage() {
                     description="Start any experiment to record observations and see your activity timeline."
                   />
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.recentActivity.map((sub) => (
                       <li
                         key={sub._id}
                         className="flex items-center justify-between gap-3 py-3 text-xs"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="flex items-center gap-1.5 truncate font-semibold text-slate-900">
+                          <p className="flex items-center gap-1.5 truncate font-semibold text-[#1B2838]">
                             {sub.status === 'reviewed' || sub.status === 'graded' ? (
-                              <Award className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+                              <Award className="h-3.5 w-3.5 shrink-0 text-[#2E8B68]" aria-hidden="true" />
                             ) : sub.status === 'in_progress' ? (
-                              <Clock className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                              <Clock className="h-3.5 w-3.5 shrink-0 text-[#C4733B]" aria-hidden="true" />
                             ) : (
-                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-sky-600" aria-hidden="true" />
+                              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#3D759B]" aria-hidden="true" />
                             )}
                             <span className="truncate">
                               {sub.experimentId?.title ?? 'Experiment'}
                             </span>
                           </p>
-                          <p className="mt-0.5 capitalize text-slate-500">
+                          <p className="mt-0.5 capitalize text-[#6E7F91]">
                             {sub.subject} &middot; {new Date(sub.updatedAt).toLocaleDateString()}
                             {sub.score !== null && sub.score !== undefined
                               ? ` • Score: ${sub.score}%`

@@ -116,7 +116,7 @@ export default function PlatformAnalyticsPage() {
           aria-label="Analytics time window"
           value={days}
           onChange={(e) => setDays(Number(e.target.value))}
-          className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+          className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
         >
           <option value={7}>Last 7 days</option>
           <option value={30}>Last 30 days</option>
@@ -153,13 +153,13 @@ export default function PlatformAnalyticsPage() {
           <section aria-label="System-wide usage KPIs" className="grid gap-3 sm:grid-cols-4">
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Total Simulation Runs
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{usage.summary.totalRuns}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-2xl font-bold text-[#1B2838]">{usage.summary.totalRuns}</p>
+                <p className="text-[11px] text-[#6E7F91]">
                   {usage.summary.completedRuns} completed
                 </p>
               </CardContent>
@@ -167,7 +167,7 @@ export default function PlatformAnalyticsPage() {
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Platform Completion Rate
                 </CardTitle>
               </CardHeader>
@@ -175,35 +175,35 @@ export default function PlatformAnalyticsPage() {
                 <p className="text-2xl font-bold text-emerald-700">
                   {usage.summary.completionRate}%
                 </p>
-                <p className="text-[11px] text-slate-500">Across filtered submissions</p>
+                <p className="text-[11px] text-[#6E7F91]">Across filtered submissions</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   System Average Score
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-sky-700">
+                <p className="text-2xl font-bold text-[#247154]">
                   {usage.summary.avgScore !== null ? `${usage.summary.avgScore}%` : '—'}
                 </p>
-                <p className="text-[11px] text-slate-500">Aggregated across graded runs</p>
+                <p className="text-[11px] text-[#6E7F91]">Aggregated across graded runs</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Active Participating Schools
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {usage.summary.activeSchoolsCount} / {usage.summary.totalSchoolsCount}
                 </p>
-                <p className="text-[11px] text-slate-500">Schools with recorded runs</p>
+                <p className="text-[11px] text-[#6E7F91]">Schools with recorded runs</p>
               </CardContent>
             </Card>
           </section>
@@ -213,7 +213,7 @@ export default function PlatformAnalyticsPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                  <TrendingUp className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                   <CardTitle>Experiment Completion Trends ({usage.windowDays}d)</CardTitle>
                 </div>
               </CardHeader>
@@ -234,7 +234,7 @@ export default function PlatformAnalyticsPage() {
               </CardHeader>
               <CardContent>
                 {usage.subjectStats.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-lg bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No subject telemetry recorded for the selected filters.
                   </p>
                 ) : (
@@ -242,22 +242,22 @@ export default function PlatformAnalyticsPage() {
                     {usage.subjectStats.map((stat) => (
                       <div
                         key={stat.subject}
-                        className="flex items-center justify-between rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs"
+                        className="flex items-center justify-between rounded-lg border border-[#E1EAE4] bg-[#F8FBF9] p-3 text-xs"
                       >
                         <div>
-                          <p className="font-semibold capitalize text-slate-900">
+                          <p className="font-semibold capitalize text-[#1B2838]">
                             {stat.subject} Laboratory
                           </p>
-                          <p className="mt-0.5 flex items-center gap-1 text-slate-500">
+                          <p className="mt-0.5 flex items-center gap-1 text-[#6E7F91]">
                             <Clock className="h-3 w-3" aria-hidden="true" />
                             Avg duration: {stat.avgDurationMinutes} mins
                           </p>
                         </div>
                         <div className="text-right">
-                          <p className="font-semibold text-slate-900">
+                          <p className="font-semibold text-[#1B2838]">
                             {stat.completedRuns} / {stat.totalRuns} completed
                           </p>
-                          <p className="text-slate-500">
+                          <p className="text-[#6E7F91]">
                             Avg score: {stat.avgScore !== null ? `${stat.avgScore}%` : '—'}
                           </p>
                         </div>
@@ -273,10 +273,10 @@ export default function PlatformAnalyticsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <FlaskConical className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <FlaskConical className="h-4 w-4 text-[#555288]" aria-hidden="true" />
                 <div>
                   <CardTitle>Experiment Popularity &amp; Usage</CardTitle>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Most frequently run experiments, cross-school adoption, and completion metrics
                   </p>
                 </div>
@@ -291,10 +291,10 @@ export default function PlatformAnalyticsPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="Experiment popularity table" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">Experiment</th>
                           <th className="px-4 py-3">Subject</th>
@@ -304,36 +304,36 @@ export default function PlatformAnalyticsPage() {
                           <th className="px-4 py-3">Avg Score</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {usage.experimentPopularity.map((exp) => {
                           const sharePct = Math.max(
                             6,
                             Math.round((exp.totalRuns / maxPopularityRuns) * 100)
                           );
                           return (
-                            <tr key={exp.experimentId} className="hover:bg-slate-50/70">
+                            <tr key={exp.experimentId} className="hover:bg-[#F4F8F6]/70">
                               <td className="px-4 py-3">
-                                <p className="font-medium text-slate-900">{exp.title}</p>
-                                <div className="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-slate-100">
+                                <p className="font-medium text-[#1B2838]">{exp.title}</p>
+                                <div className="mt-1 h-1.5 w-40 overflow-hidden rounded-full bg-[#EDF3EF]">
                                   <div
-                                    className="h-full rounded-full bg-indigo-600"
+                                    className="h-full rounded-full bg-[#555288]"
                                     style={{ width: `${sharePct}%` }}
                                   />
                                 </div>
                               </td>
-                              <td className="px-4 py-3 text-xs capitalize text-slate-700">
+                              <td className="px-4 py-3 text-xs capitalize text-[#3B4D61]">
                                 {exp.subject}
                               </td>
-                              <td className="px-4 py-3 text-xs text-slate-700">
+                              <td className="px-4 py-3 text-xs text-[#3B4D61]">
                                 {exp.schoolCount} school{exp.schoolCount === 1 ? '' : 's'}
                               </td>
-                              <td className="px-4 py-3 text-xs font-semibold text-slate-900">
+                              <td className="px-4 py-3 text-xs font-semibold text-[#1B2838]">
                                 {exp.totalRuns} ({exp.completedRuns} completed)
                               </td>
                               <td className="px-4 py-3 text-xs font-semibold text-emerald-700">
                                 {exp.completionRate}%
                               </td>
-                              <td className="px-4 py-3 text-xs text-slate-700">
+                              <td className="px-4 py-3 text-xs text-[#3B4D61]">
                                 {exp.avgScore !== null ? `${exp.avgScore}%` : '—'}
                               </td>
                             </tr>
@@ -352,13 +352,13 @@ export default function PlatformAnalyticsPage() {
             <CardHeader>
               <div>
                 <CardTitle>School Activity Breakdown</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Real-time enrollment, run counts, and completion rates across schools
                 </p>
               </div>
               <div className="relative w-full sm:w-64">
                 <Search
-                  className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+                  className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
                   aria-hidden="true"
                 />
                 <input
@@ -370,7 +370,7 @@ export default function PlatformAnalyticsPage() {
                   }}
                   placeholder="Filter schools..."
                   aria-label="Filter school activity"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
                 />
               </div>
             </CardHeader>
@@ -384,10 +384,10 @@ export default function PlatformAnalyticsPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="School activity table" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">School</th>
                           <th className="px-4 py-3">Status</th>
@@ -397,12 +397,12 @@ export default function PlatformAnalyticsPage() {
                           <th className="px-4 py-3">Last Activity</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {pagedSchools.map((row) => (
-                          <tr key={row.schoolId} className="hover:bg-slate-50/70">
+                          <tr key={row.schoolId} className="hover:bg-[#F4F8F6]/70">
                             <td className="px-4 py-3">
-                              <p className="font-medium text-slate-900">{row.name}</p>
-                              <p className="text-xs text-slate-500">{row.code}</p>
+                              <p className="font-medium text-[#1B2838]">{row.name}</p>
+                              <p className="text-xs text-[#6E7F91]">{row.code}</p>
                             </td>
                             <td className="px-4 py-3">
                               <StatusBadge
@@ -416,16 +416,16 @@ export default function PlatformAnalyticsPage() {
                                 label={row.status}
                               />
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {row.studentsCount} students &middot; {row.teachersCount} teachers
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {row.totalRuns} ({row.completedRuns})
                             </td>
-                            <td className="px-4 py-3 text-xs font-semibold text-slate-900">
+                            <td className="px-4 py-3 text-xs font-semibold text-[#1B2838]">
                               {row.completionRate}%
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-500">
+                            <td className="px-4 py-3 text-xs text-[#6E7F91]">
                               {row.lastActivityAt
                                 ? new Date(row.lastActivityAt).toLocaleDateString()
                                 : 'No activity'}

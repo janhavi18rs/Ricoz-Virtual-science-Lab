@@ -69,7 +69,7 @@ export function ProtectedRoleStub({
               </span>
               <div>
                 <CardTitle>Authenticated &amp; Authorized Area</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Protected route stub — full role dashboard will be built after auth testing.
                 </p>
               </div>
@@ -93,33 +93,33 @@ export function ProtectedRoleStub({
           </CardHeader>
 
           <CardContent className="space-y-3">
-            <dl className="grid gap-3 rounded-lg bg-slate-50 p-4 text-xs sm:grid-cols-3">
+            <dl className="grid gap-3 rounded-lg bg-[#F8FBF9] p-4 text-xs sm:grid-cols-3">
               <div>
-                <dt className="text-slate-500">Signed-in User</dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dt className="text-[#6E7F91]">Signed-in User</dt>
+                <dd className="mt-0.5 font-medium text-[#1B2838]">
                   {user?.firstName} {user?.lastName}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Role</dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dt className="text-[#6E7F91]">Role</dt>
+                <dd className="mt-0.5 font-medium text-[#1B2838]">
                   {user ? ROLE_LABELS[user.role] : '—'}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">School Scope</dt>
-                <dd className="mt-0.5 font-medium text-slate-900">
+                <dt className="text-[#6E7F91]">School Scope</dt>
+                <dd className="mt-0.5 font-medium text-[#1B2838]">
                   {user?.school?.name ?? (user?.role === 'platform_admin' ? 'All Schools (Global)' : '—')}
                 </dd>
               </div>
             </dl>
-            <p className="text-xs text-slate-600">{apiCheck.message}</p>
+            <p className="text-xs text-[#4E6073]">{apiCheck.message}</p>
           </CardContent>
 
           <CardFooter>
             <Link
               href="/profile"
-              className="inline-flex h-8 items-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-800 hover:bg-slate-50"
+              className="inline-flex h-8 items-center rounded-lg border border-[#CDDBD2] bg-white px-3 text-xs font-medium text-[#27384B] hover:bg-[#F4F8F6]"
             >
               Manage Profile &amp; Password
             </Link>

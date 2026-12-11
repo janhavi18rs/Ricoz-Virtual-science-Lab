@@ -11,10 +11,10 @@ interface PaginationProps {
 
 export function Pagination({ meta, onPageChange }: PaginationProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 px-4 py-3 text-xs text-slate-600">
+    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#EDF3EF] px-4 py-3 text-xs text-[#4E6073]">
       <p>
-        Page <span className="font-semibold text-slate-900">{meta.page}</span> of{' '}
-        <span className="font-semibold text-slate-900">{meta.totalPages}</span> ({meta.total} total)
+        Page <span className="font-semibold text-[#1B2838]">{meta.page}</span> of{' '}
+        <span className="font-semibold text-[#1B2838]">{meta.totalPages}</span> ({meta.total} total)
       </p>
       <div className="flex items-center gap-2">
         <Button

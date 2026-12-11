@@ -7,11 +7,11 @@ export function LoadingState({ label = 'Loading data...' }: { label?: string }) 
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-44 flex-col items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white p-8 text-sm text-slate-500"
+      className="flex min-h-44 flex-col items-center justify-center gap-3 rounded-2xl border border-[#E1EAE4] bg-white p-8 text-sm text-[#4E6073] shadow-[0_4px_20px_-6px_rgba(22,42,35,0.05)]"
     >
       <span
         aria-hidden="true"
-        className="h-6 w-6 animate-spin rounded-full border-2 border-sky-600 border-t-transparent"
+        className="h-6 w-6 animate-spin rounded-full border-2 border-[#2E8B68] border-t-transparent"
       />
       <span>{label}</span>
     </div>
@@ -28,10 +28,12 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white p-8 text-center">
-      <Inbox className="h-8 w-8 text-slate-400" aria-hidden="true" />
-      <h3 className="text-sm font-semibold text-slate-900">{title}</h3>
-      <p className="max-w-md text-xs text-slate-500">{description}</p>
+    <div className="flex min-h-44 flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[#CDDBD2] bg-white/85 p-8 text-center">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EAF5F0] text-[#2E8B68]">
+        <Inbox className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <h3 className="text-sm font-semibold text-[#1B2838]">{title}</h3>
+      <p className="max-w-md text-xs text-[#6E7F91]">{description}</p>
       {action && <div className="mt-2">{action}</div>}
     </div>
   );
@@ -47,13 +49,13 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-start justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50 p-5 text-rose-900 sm:flex-row sm:items-center"
+      className="flex flex-col items-start justify-between gap-3 rounded-2xl border border-[#F4CFD5] bg-[#FDF0F2] p-5 text-[#7F2536] sm:flex-row sm:items-center"
     >
       <div className="flex items-start gap-2.5">
-        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-rose-600" aria-hidden="true" />
+        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B84154]" aria-hidden="true" />
         <div>
           <p className="text-sm font-semibold">Failed to load data</p>
-          <p className="text-xs text-rose-700">{message}</p>
+          <p className="text-xs text-[#9C3244]">{message}</p>
         </div>
       </div>
       {onRetry && (

@@ -271,7 +271,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <div className="relative sm:col-span-2">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -283,7 +283,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
               }}
               placeholder={`Search ${plural.toLowerCase()} by name or email...`}
               aria-label={`Search ${plural.toLowerCase()}`}
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -294,7 +294,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
               setStatusFilter(e.target.value as UserStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -319,7 +319,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div
             tabIndex={0}
             role="region"
@@ -327,7 +327,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
             className="overflow-x-auto"
           >
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">{singular}</th>
                   <th className="px-4 py-3">{isStudent ? 'Grade Level' : 'Subject / Dept'}</th>
@@ -335,16 +335,16 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50/70">
+                  <tr key={u.id} className="hover:bg-[#F4F8F6]/70">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-[#1B2838]">
                         {u.firstName} {u.lastName}
                       </p>
-                      <p className="text-xs text-slate-500">{u.email}</p>
+                      <p className="text-xs text-[#6E7F91]">{u.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-700">
+                    <td className="px-4 py-3 text-xs text-[#3B4D61]">
                       {u.gradeOrSubject || '—'}
                     </td>
                     <td className="px-4 py-3">
@@ -428,7 +428,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
 
           {!editingUser && (
             <div className="space-y-1">
-              <label htmlFor="su-email" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="su-email" className="block text-xs font-medium text-[#3B4D61]">
                 Email Address
               </label>
               <input
@@ -437,14 +437,14 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                 required
                 value={formState.email}
                 onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="su-first" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="su-first" className="block text-xs font-medium text-[#3B4D61]">
                 First Name
               </label>
               <input
@@ -452,11 +452,11 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                 required
                 value={formState.firstName}
                 onChange={(e) => setFormState((s) => ({ ...s, firstName: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="su-last" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="su-last" className="block text-xs font-medium text-[#3B4D61]">
                 Last Name
               </label>
               <input
@@ -464,13 +464,13 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                 required
                 value={formState.lastName}
                 onChange={(e) => setFormState((s) => ({ ...s, lastName: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="su-grade" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="su-grade" className="block text-xs font-medium text-[#3B4D61]">
               {isStudent ? 'Grade Level' : 'Subject / Department'}
             </label>
             <input
@@ -478,13 +478,13 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
               value={formState.gradeOrSubject}
               onChange={(e) => setFormState((s) => ({ ...s, gradeOrSubject: e.target.value }))}
               placeholder={isStudent ? 'e.g. Grade 10' : 'e.g. Physics & Chemistry'}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           {editingUser ? (
             <div className="space-y-1">
-              <label htmlFor="su-bio" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="su-bio" className="block text-xs font-medium text-[#3B4D61]">
                 Notes / Bio
               </label>
               <textarea
@@ -492,12 +492,12 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                 rows={2}
                 value={formState.bio}
                 onChange={(e) => setFormState((s) => ({ ...s, bio: e.target.value }))}
-                className="w-full rounded-lg border border-slate-300 p-2.5 text-sm"
+                className="w-full rounded-lg border border-[#CDDBD2] p-2.5 text-sm"
               />
             </div>
           ) : (
             <div className="space-y-1">
-              <label htmlFor="su-pass" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="su-pass" className="block text-xs font-medium text-[#3B4D61]">
                 Initial Password (leave blank to generate invite token)
               </label>
               <input
@@ -505,12 +505,12 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                 type="password"
                 value={formState.password}
                 onChange={(e) => setFormState((s) => ({ ...s, password: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           )}
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setFormOpen(false)}>
               Close
             </Button>
@@ -534,31 +534,31 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
       >
         {profileUser && (
           <div className="space-y-4">
-            <dl className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs">
+            <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FBF9] p-3 text-xs">
               <div>
-                <dt className="text-slate-500">Status</dt>
+                <dt className="text-[#6E7F91]">Status</dt>
                 <dd className="mt-1">
                   <StatusBadge tone={userTone(profileUser.status)} label={profileUser.status} />
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">{isStudent ? 'Grade Level' : 'Subject / Dept'}</dt>
-                <dd className="mt-1 font-medium text-slate-900">
+                <dt className="text-[#6E7F91]">{isStudent ? 'Grade Level' : 'Subject / Dept'}</dt>
+                <dd className="mt-1 font-medium text-[#1B2838]">
                   {profileUser.gradeOrSubject || '—'}
                 </dd>
               </div>
               <div className="col-span-2">
-                <dt className="text-slate-500">Bio</dt>
-                <dd className="mt-1 text-slate-700">{profileUser.bio || 'No bio provided.'}</dd>
+                <dt className="text-[#6E7F91]">Bio</dt>
+                <dd className="mt-1 text-[#3B4D61]">{profileUser.bio || 'No bio provided.'}</dd>
               </div>
             </dl>
 
             <div>
-              <h3 className="mb-2 text-xs font-semibold text-slate-600 uppercase">
+              <h3 className="mb-2 text-xs font-semibold text-[#4E6073] uppercase">
                 Assigned Classes ({profileClassIds.length})
               </h3>
               {profileClassIds.length === 0 ? (
-                <p className="text-xs text-slate-500">Not assigned to any classes yet.</p>
+                <p className="text-xs text-[#6E7F91]">Not assigned to any classes yet.</p>
               ) : (
                 <ul className="space-y-1.5 text-xs">
                   {classes
@@ -566,10 +566,10 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
                     .map((c) => (
                       <li
                         key={c._id}
-                        className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2"
+                        className="flex items-center justify-between rounded-lg border border-[#E1EAE4] px-3 py-2"
                       >
-                        <span className="font-medium text-slate-800">{c.name}</span>
-                        <span className="capitalize text-slate-500">
+                        <span className="font-medium text-[#27384B]">{c.name}</span>
+                        <span className="capitalize text-[#6E7F91]">
                           {c.subject.replace('_', ' ')} &middot; {c.gradeLevel}
                         </span>
                       </li>
@@ -590,7 +590,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
       >
         <div className="space-y-4">
           {classes.length === 0 ? (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E7F91]">
               No active classes exist in your school yet. Create a class first.
             </p>
           ) : (
@@ -598,11 +598,11 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
               {classes.map((cls) => (
                 <label
                   key={cls._id}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-xs hover:bg-slate-50"
+                  className="flex items-center justify-between gap-3 rounded-lg border border-[#E1EAE4] px-3 py-2 text-xs hover:bg-[#F4F8F6]"
                 >
                   <div>
-                    <p className="font-medium text-slate-900">{cls.name}</p>
-                    <p className="capitalize text-slate-500">
+                    <p className="font-medium text-[#1B2838]">{cls.name}</p>
+                    <p className="capitalize text-[#6E7F91]">
                       {cls.subject.replace('_', ' ')} &middot; {cls.gradeLevel}
                     </p>
                   </div>
@@ -616,7 +616,7 @@ export function SchoolUserManager({ role }: SchoolUserManagerProps) {
             </div>
           )}
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setAssignOpen(false)}>
               Cancel
             </Button>

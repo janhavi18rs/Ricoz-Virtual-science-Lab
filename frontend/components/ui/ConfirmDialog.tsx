@@ -32,16 +32,16 @@ export function ConfirmDialog({
           <span
             className={
               destructive
-                ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-600'
-                : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-50 text-amber-600'
+                ? 'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDF0F2] text-[#B84154]'
+                : 'flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FDF2EA] text-[#C4733B]'
             }
           >
             <AlertTriangle className="h-5 w-5" aria-hidden="true" />
           </span>
-          <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+          <p className="text-sm leading-relaxed text-[#4E6073]">{description}</p>
         </div>
 
-        <div className="flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+        <div className="flex items-center justify-end gap-2 border-t border-[#EDF3EF] pt-3">
           <Button variant="outline" size="sm" onClick={onClose} disabled={loading}>
             Cancel
           </Button>
@@ -51,7 +51,7 @@ export function ConfirmDialog({
             onClick={() => void onConfirm()}
             className={
               destructive
-                ? 'bg-rose-600 text-white hover:bg-rose-700 focus-visible:outline-rose-600'
+                ? 'bg-[#C44558] text-white hover:bg-[#A93648] focus-visible:outline-[#C44558]'
                 : undefined
             }
           >

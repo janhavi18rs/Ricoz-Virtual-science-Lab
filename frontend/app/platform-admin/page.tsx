@@ -77,77 +77,87 @@ export default function PlatformAdminOverviewPage() {
             aria-label="Platform key metrics"
             className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
           >
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EDF4FA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Registered Schools
                 </CardTitle>
-                <Building2 className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CFE0F0] bg-[#EDF4FA] text-[#3D759B]">
+                  <Building2 className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.schools}</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.schools}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">
                   {data.totals.activeSchools} active &middot; {data.totals.pendingSchools} pending
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EAF5F0]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Total Students
                 </CardTitle>
-                <GraduationCap className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] text-[#2E8B68]">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.students}</p>
-                <p className="mt-1 text-xs text-slate-500">Across all tenant schools</p>
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.students}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Across all tenant schools</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#F0EFFA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Total Teachers
                 </CardTitle>
-                <Users className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#DBD8F2] bg-[#F0EFFA] text-[#555288]">
+                  <Users className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.teachers}</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.teachers}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">
                   +{data.totals.schoolAdmins} school admins
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#FDF2EA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Total Experiments
                 </CardTitle>
-                <FlaskConical className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F3D9C3] bg-[#FDF2EA] text-[#C4733B]">
+                  <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.experiments}</p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.experiments}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">
                   {data.totals.publishedExperiments} published &middot; {data.totals.draftExperiments}{' '}
                   drafts
                 </p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EAF5F0]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Platform Activity
                 </CardTitle>
-                <Activity className="h-4 w-4 text-rose-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] text-[#2E8B68]">
+                  <Activity className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {data.totals.totalSubmissions} runs
                 </p>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-[#6E7F91]">
                   {data.totals.completionRate}% completion rate ({data.totals.completedSubmissions}{' '}
                   completed)
                 </p>
@@ -161,20 +171,20 @@ export default function PlatformAdminOverviewPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Overall Platform Activity by Discipline</CardTitle>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Experiment runs and completions grouped by laboratory subject
                   </p>
                 </div>
                 <Link
                   href="/platform-admin/analytics"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-semibold text-[#247154] hover:underline"
                 >
                   Full Analytics &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.subjectBreakdown.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No student experiment submissions recorded yet.
                   </p>
                 ) : (
@@ -187,16 +197,16 @@ export default function PlatformAdminOverviewPage() {
                       return (
                         <div key={item.subject} className="space-y-1">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-medium capitalize text-slate-800">
+                            <span className="font-semibold capitalize text-[#1B2838]">
                               {item.subject}
                             </span>
-                            <span className="text-slate-500">
+                            <span className="text-[#6E7F91]">
                               {item.completedRuns}/{item.totalRuns} completed ({pct}%)
                             </span>
                           </div>
-                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100">
+                          <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#EDF3EF]">
                             <div
-                              className="h-full rounded-full bg-sky-600 transition-all"
+                              className="h-full rounded-full bg-[#2E8B68] transition-all"
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -212,30 +222,30 @@ export default function PlatformAdminOverviewPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Recent School Registrations</CardTitle>
-                  <p className="text-xs text-slate-500">Latest institutions onboarded</p>
+                  <p className="text-xs text-[#6E7F91]">Latest institutions onboarded</p>
                 </div>
                 <Link
                   href="/platform-admin/schools"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-semibold text-[#247154] hover:underline"
                 >
                   Manage Schools &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.recentRegistrations.schools.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No schools registered yet.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.recentRegistrations.schools.map((school) => (
                       <li
                         key={school._id}
                         className="flex items-center justify-between gap-3 py-2.5 text-xs"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-900">{school.name}</p>
-                          <p className="text-slate-500">
+                          <p className="truncate font-medium text-[#1B2838]">{school.name}</p>
+                          <p className="text-[#6E7F91]">
                             {school.code} &middot; {school.subscriptionTier}
                           </p>
                         </div>
@@ -257,33 +267,33 @@ export default function PlatformAdminOverviewPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Recent User Registrations</CardTitle>
-                  <p className="text-xs text-slate-500">Newest accounts across all schools</p>
+                  <p className="text-xs text-[#6E7F91]">Newest accounts across all schools</p>
                 </div>
                 <Link
                   href="/platform-admin/users"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-medium text-[#247154] hover:underline"
                 >
                   View All Users &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.recentRegistrations.users.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-lg bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No users registered yet.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.recentRegistrations.users.map((u) => (
                       <li
                         key={u._id}
                         className="flex items-center justify-between gap-3 py-2.5 text-xs"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-900">
+                          <p className="truncate font-medium text-[#1B2838]">
                             {u.firstName} {u.lastName}{' '}
-                            <span className="font-normal text-slate-500">({u.email})</span>
+                            <span className="font-normal text-[#6E7F91]">({u.email})</span>
                           </p>
-                          <p className="text-slate-500">
+                          <p className="text-[#6E7F91]">
                             {ROLE_LABELS[u.role]}
                             {u.schoolId?.name ? ` • ${u.schoolId.name}` : ' • Global'}
                           </p>
@@ -303,31 +313,31 @@ export default function PlatformAdminOverviewPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Recent Administrative Activities</CardTitle>
-                  <p className="text-xs text-slate-500">Latest platform audit log events</p>
+                  <p className="text-xs text-[#6E7F91]">Latest platform audit log events</p>
                 </div>
                 <Link
                   href="/platform-admin/settings"
-                  className="text-xs font-medium text-sky-700 hover:underline"
+                  className="text-xs font-medium text-[#247154] hover:underline"
                 >
                   Audit Logs &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.recentActivities.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-lg bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No administrative actions recorded yet.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.recentActivities.map((log) => (
                       <li key={log._id} className="py-2.5 text-xs">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-slate-800">{log.summary}</span>
-                          <span className="shrink-0 text-[11px] text-slate-400">
+                          <span className="font-semibold text-[#27384B]">{log.summary}</span>
+                          <span className="shrink-0 text-[11px] text-[#7D8E9E]">
                             {new Date(log.createdAt).toLocaleString()}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-slate-500">
+                        <p className="mt-0.5 text-[#6E7F91]">
                           {log.action} &middot; by {log.actorEmail}
                         </p>
                       </li>

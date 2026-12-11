@@ -213,7 +213,7 @@ export default function PlatformSchoolsPage() {
         <CardContent className="grid gap-3 sm:grid-cols-4">
           <div className="relative sm:col-span-2">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -225,7 +225,7 @@ export default function PlatformSchoolsPage() {
               }}
               placeholder="Search by school name, code, or contact email..."
               aria-label="Search schools"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm text-slate-900"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm text-[#1B2838]"
             />
           </div>
 
@@ -236,7 +236,7 @@ export default function PlatformSchoolsPage() {
               setStatusFilter(e.target.value as SchoolStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm text-[#1B2838]"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -253,7 +253,7 @@ export default function PlatformSchoolsPage() {
               setTierFilter(e.target.value as SubscriptionTier | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm text-[#1B2838]"
           >
             <option value="">All Tiers</option>
             <option value="free">Free</option>
@@ -279,10 +279,10 @@ export default function PlatformSchoolsPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Registered schools table" className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">School</th>
                   <th className="px-4 py-3">Tier</th>
@@ -291,19 +291,19 @@ export default function PlatformSchoolsPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {schools.map((school) => (
-                  <tr key={school._id} className="hover:bg-slate-50/70">
+                  <tr key={school._id} className="hover:bg-[#F4F8F6]/70">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">{school.name}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-[#1B2838]">{school.name}</p>
+                      <p className="text-xs text-[#6E7F91]">
                         {school.code} &middot; {school.contactEmail}
                       </p>
                     </td>
-                    <td className="px-4 py-3 capitalize text-slate-700">
+                    <td className="px-4 py-3 capitalize text-[#3B4D61]">
                       {school.subscriptionTier}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-[#4E6073]">
                       {school.studentsCount ?? 0} students &middot; {school.teachersCount ?? 0}{' '}
                       teachers
                     </td>
@@ -377,7 +377,7 @@ export default function PlatformSchoolsPage() {
           )}
 
           <div className="space-y-1">
-            <label htmlFor="school-name" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="school-name" className="block text-xs font-medium text-[#3B4D61]">
               School Name
             </label>
             <input
@@ -385,13 +385,13 @@ export default function PlatformSchoolsPage() {
               required
               value={formState.name}
               onChange={(e) => setFormState((s) => ({ ...s, name: e.target.value }))}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           {!editingSchool && (
             <div className="space-y-1">
-              <label htmlFor="school-code" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-code" className="block text-xs font-medium text-[#3B4D61]">
                 School Code (slug)
               </label>
               <input
@@ -400,14 +400,14 @@ export default function PlatformSchoolsPage() {
                 value={formState.code}
                 onChange={(e) => setFormState((s) => ({ ...s, code: e.target.value }))}
                 placeholder="e.g. oakridge-high"
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="school-email" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-email" className="block text-xs font-medium text-[#3B4D61]">
                 Contact Email
               </label>
               <input
@@ -416,26 +416,26 @@ export default function PlatformSchoolsPage() {
                 required
                 value={formState.contactEmail}
                 onChange={(e) => setFormState((s) => ({ ...s, contactEmail: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="school-country" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-country" className="block text-xs font-medium text-[#3B4D61]">
                 Country
               </label>
               <input
                 id="school-country"
                 value={formState.country}
                 onChange={(e) => setFormState((s) => ({ ...s, country: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-3">
             <div className="space-y-1">
-              <label htmlFor="school-tier" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-tier" className="block text-xs font-medium text-[#3B4D61]">
                 Tier
               </label>
               <select
@@ -447,7 +447,7 @@ export default function PlatformSchoolsPage() {
                     subscriptionTier: e.target.value as SubscriptionTier,
                   }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
               >
                 <option value="free">Free</option>
                 <option value="standard">Standard</option>
@@ -456,7 +456,7 @@ export default function PlatformSchoolsPage() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="school-max-students" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-max-students" className="block text-xs font-medium text-[#3B4D61]">
                 Max Students
               </label>
               <input
@@ -467,12 +467,12 @@ export default function PlatformSchoolsPage() {
                 onChange={(e) =>
                   setFormState((s) => ({ ...s, maxStudents: Number(e.target.value) }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="school-max-teachers" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="school-max-teachers" className="block text-xs font-medium text-[#3B4D61]">
                 Max Teachers
               </label>
               <input
@@ -483,12 +483,12 @@ export default function PlatformSchoolsPage() {
                 onChange={(e) =>
                   setFormState((s) => ({ ...s, maxTeachers: Number(e.target.value) }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>
@@ -513,9 +513,9 @@ export default function PlatformSchoolsPage() {
           <ErrorState message="Unable to retrieve school details." />
         ) : (
           <div className="space-y-4">
-            <dl className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-3 text-xs sm:grid-cols-4">
+            <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FBF9] p-3 text-xs sm:grid-cols-4">
               <div>
-                <dt className="text-slate-500">Status</dt>
+                <dt className="text-[#6E7F91]">Status</dt>
                 <dd className="mt-1">
                   <StatusBadge
                     tone={statusTone(detailsData.school.status)}
@@ -524,52 +524,52 @@ export default function PlatformSchoolsPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Students</dt>
-                <dd className="mt-1 font-semibold text-slate-900">
+                <dt className="text-[#6E7F91]">Students</dt>
+                <dd className="mt-1 font-semibold text-[#1B2838]">
                   {detailsData.stats.studentsCount} / {detailsData.school.maxStudents}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Teachers</dt>
-                <dd className="mt-1 font-semibold text-slate-900">
+                <dt className="text-[#6E7F91]">Teachers</dt>
+                <dd className="mt-1 font-semibold text-[#1B2838]">
                   {detailsData.stats.teachersCount} / {detailsData.school.maxTeachers}
                 </dd>
               </div>
               <div>
-                <dt className="text-slate-500">Lab Completions</dt>
-                <dd className="mt-1 font-semibold text-slate-900">
+                <dt className="text-[#6E7F91]">Lab Completions</dt>
+                <dd className="mt-1 font-semibold text-[#1B2838]">
                   {detailsData.stats.completedSubmissions} / {detailsData.stats.totalSubmissions}
                 </dd>
               </div>
             </dl>
 
             <div>
-              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-slate-500 uppercase">
+              <h3 className="mb-2 flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#6E7F91] uppercase">
                 <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Associated Users ({detailsData.users.length})
               </h3>
               {detailsData.users.length === 0 ? (
-                <p className="rounded-lg border border-dashed border-slate-200 p-4 text-center text-xs text-slate-500">
+                <p className="rounded-lg border border-dashed border-[#E1EAE4] p-4 text-center text-xs text-[#6E7F91]">
                   No users associated with this school yet.
                 </p>
               ) : (
-                <div className="max-h-64 overflow-y-auto rounded-lg border border-slate-200">
+                <div className="max-h-64 overflow-y-auto rounded-lg border border-[#E1EAE4]">
                   <table className="w-full text-left text-xs">
-                    <thead className="sticky top-0 border-b border-slate-200 bg-slate-50 text-slate-600">
+                    <thead className="sticky top-0 border-b border-[#E1EAE4] bg-[#F8FBF9] text-[#4E6073]">
                       <tr>
                         <th className="px-3 py-2">Name</th>
                         <th className="px-3 py-2">Role</th>
                         <th className="px-3 py-2">Status</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-100">
+                    <tbody className="divide-y divide-[#EDF3EF]">
                       {detailsData.users.map((u) => (
                         <tr key={u.id}>
                           <td className="px-3 py-2">
-                            <p className="font-medium text-slate-900">
+                            <p className="font-medium text-[#1B2838]">
                               {u.firstName} {u.lastName}
                             </p>
-                            <p className="text-slate-500">{u.email}</p>
+                            <p className="text-[#6E7F91]">{u.email}</p>
                           </td>
                           <td className="px-3 py-2">{ROLE_LABELS[u.role]}</td>
                           <td className="px-3 py-2">

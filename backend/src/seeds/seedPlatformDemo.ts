@@ -63,8 +63,8 @@ async function seedPlatformDemo(): Promise<void> {
     { email: 'platform.admin@vslab.io' },
     {
       email: 'platform.admin@vslab.io',
-      firstName: 'Alex',
-      lastName: 'Morgan',
+      firstName: 'Rahul',
+      lastName: 'Deshmukh',
       role: 'platform_admin',
       schoolId: null,
       gradeOrSubject: 'Platform Operations',
@@ -85,23 +85,23 @@ async function seedPlatformDemo(): Promise<void> {
     },
     {
       email: 'teacher@oakridge.edu',
-      firstName: 'Marcus',
-      lastName: 'Bennett',
+      firstName: 'Govind',
+      lastName: 'Kulkarni',
       role: 'teacher' as const,
       schoolId: oakridge._id,
       gradeOrSubject: 'Physics & Chemistry',
     },
     {
       email: 'student@oakridge.edu',
-      firstName: 'Maya',
-      lastName: 'Lin',
+      firstName: 'Ananya',
+      lastName: 'Sharma',
       role: 'student' as const,
       schoolId: oakridge._id,
       gradeOrSubject: 'Grade 10',
     },
     {
       email: 'student2@oakridge.edu',
-      firstName: 'Noah',
+      firstName: 'Rohan',
       lastName: 'Patel',
       role: 'student' as const,
       schoolId: oakridge._id,
@@ -109,24 +109,24 @@ async function seedPlatformDemo(): Promise<void> {
     },
     {
       email: 'school.admin@riverdale.edu',
-      firstName: 'Oliver',
-      lastName: 'Grant',
+      firstName: 'Vikram',
+      lastName: 'Mehta',
       role: 'school_admin' as const,
       schoolId: riverdale._id,
       gradeOrSubject: 'Dean of Science',
     },
     {
       email: 'teacher@riverdale.edu',
-      firstName: 'Elena',
-      lastName: 'Rostova',
+      firstName: 'Sarita',
+      lastName: 'Joshi',
       role: 'teacher' as const,
       schoolId: riverdale._id,
       gradeOrSubject: 'Biology',
     },
     {
       email: 'student@riverdale.edu',
-      firstName: 'Liam',
-      lastName: 'Kerr',
+      firstName: 'Aarav',
+      lastName: 'Verma',
       role: 'student' as const,
       schoolId: riverdale._id,
       gradeOrSubject: 'Grade 9',
@@ -513,11 +513,11 @@ async function seedPlatformDemo(): Promise<void> {
     { upsert: true, new: true }
   );
 
-  const maya = userMap.get('student@oakridge.edu')!;
-  const noah = userMap.get('student2@oakridge.edu')!;
-  const marcus = userMap.get('teacher@oakridge.edu')!;
-  const liam = userMap.get('student@riverdale.edu')!;
-  const elena = userMap.get('teacher@riverdale.edu')!;
+  const ananya = userMap.get('student@oakridge.edu')!;
+  const rohan = userMap.get('student2@oakridge.edu')!;
+  const govind = userMap.get('teacher@oakridge.edu')!;
+  const aarav = userMap.get('student@riverdale.edu')!;
+  const sarita = userMap.get('teacher@riverdale.edu')!;
 
   const oakridgePhysics = await ClassModel.findOneAndUpdate(
     { schoolId: oakridge._id, code: 'PHY-10A' },
@@ -528,8 +528,8 @@ async function seedPlatformDemo(): Promise<void> {
       subject: 'physics',
       gradeLevel: 'Grade 10',
       academicYear: '2026-2027',
-      teacherIds: [marcus._id],
-      studentIds: [maya._id, noah._id],
+      teacherIds: [govind._id],
+      studentIds: [ananya._id, rohan._id],
     },
     { upsert: true, new: true }
   );
@@ -543,8 +543,8 @@ async function seedPlatformDemo(): Promise<void> {
       subject: 'chemistry',
       gradeLevel: 'Grade 11',
       academicYear: '2026-2027',
-      teacherIds: [marcus._id],
-      studentIds: [maya._id, noah._id],
+      teacherIds: [govind._id],
+      studentIds: [ananya._id, rohan._id],
     },
     { upsert: true, new: true }
   );
@@ -558,8 +558,8 @@ async function seedPlatformDemo(): Promise<void> {
       subject: 'biology',
       gradeLevel: 'Grade 9',
       academicYear: '2026-2027',
-      teacherIds: [elena._id],
-      studentIds: [liam._id],
+      teacherIds: [sarita._id],
+      studentIds: [aarav._id],
     },
     { upsert: true, new: true }
   );
@@ -571,7 +571,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: oakridge._id,
         classId: oakridgePhysics._id,
         experimentId: expDocs[0]._id,
-        teacherId: marcus._id,
+        teacherId: govind._id,
         title: 'Pendulum Period & Gravity Investigation',
         instructions: 'Record at least 3 string lengths and compute g.',
         dueDate: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000),
@@ -580,7 +580,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: oakridge._id,
         classId: oakridgeChem._id,
         experimentId: expDocs[1]._id,
-        teacherId: marcus._id,
+        teacherId: govind._id,
         title: 'Standardizing HCl via NaOH Titration',
         instructions: 'Stop at the first persistent faint pink endpoint.',
         dueDate: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
@@ -589,7 +589,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: riverdale._id,
         classId: riverdaleBio._id,
         experimentId: expDocs[2]._id,
-        teacherId: elena._id,
+        teacherId: sarita._id,
         title: 'Catalase Thermal Denaturation Lab',
         instructions: 'Measure oxygen rate across 10°C to 70°C.',
         dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000),
@@ -608,7 +608,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: oakridge._id,
         classId: oakridgePhysics._id,
         assignmentId: assignmentDocs[0]?._id ?? null,
-        studentId: maya._id,
+        studentId: ananya._id,
         experimentId: expDocs[0]._id,
         subject: 'physics',
         status: 'graded',
@@ -622,7 +622,7 @@ async function seedPlatformDemo(): Promise<void> {
         ],
         conclusion: 'Experimental results confirm T = 2π√(L/g) within 1.5% error.',
         teacherFeedback: 'Clear measurements and accurate error analysis.',
-        reviewedBy: marcus._id,
+        reviewedBy: govind._id,
         reviewedAt: new Date(now - 5 * dayMs),
         submittedAt: new Date(now - 6 * dayMs),
         completedAt: new Date(now - 6 * dayMs),
@@ -632,7 +632,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: oakridge._id,
         classId: oakridgeChem._id,
         assignmentId: assignmentDocs[1]?._id ?? null,
-        studentId: noah._id,
+        studentId: rohan._id,
         experimentId: expDocs[1]._id,
         subject: 'chemistry',
         status: 'submitted',
@@ -652,7 +652,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: oakridge._id,
         classId: oakridgeChem._id,
         assignmentId: assignmentDocs[1]?._id ?? null,
-        studentId: maya._id,
+        studentId: ananya._id,
         experimentId: expDocs[1]._id,
         subject: 'chemistry',
         status: 'in_progress',
@@ -665,7 +665,7 @@ async function seedPlatformDemo(): Promise<void> {
       {
         schoolId: riverdale._id,
         classId: riverdaleBio._id,
-        studentId: liam._id,
+        studentId: aarav._id,
         experimentId: expDocs[0]._id,
         subject: 'physics',
         status: 'completed',
@@ -678,7 +678,7 @@ async function seedPlatformDemo(): Promise<void> {
         schoolId: riverdale._id,
         classId: riverdaleBio._id,
         assignmentId: assignmentDocs[2]?._id ?? null,
-        studentId: liam._id,
+        studentId: aarav._id,
         experimentId: expDocs[2]._id,
         subject: 'biology',
         status: 'completed',

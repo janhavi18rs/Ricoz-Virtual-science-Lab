@@ -1,11 +1,12 @@
 'use client';
 
-import { GraduationCap, Lock, Mail } from 'lucide-react';
+import { Atom, Lock, Mail } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import * as React from 'react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/Card';
+import { HeroAtomWatermark } from '@/components/ui/ScienceDecor';
 import { useAuth } from '@/hooks/useAuth';
 import { ApiClientError } from '@/services/apiClient';
 import {
@@ -66,46 +67,47 @@ function LoginForm() {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-12">
-      <div className="w-full max-w-md space-y-6">
+    <div className="vsl-shell-bg relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-12">
+      <HeroAtomWatermark className="pointer-events-none absolute top-10 right-12 hidden h-40 w-40 opacity-60 sm:block" />
+      <div className="relative w-full max-w-md space-y-6">
         <div className="text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 font-semibold text-slate-900"
+            className="inline-flex items-center gap-3 font-bold text-[#1B2838] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2E8B68]"
           >
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-600 text-white shadow-xs">
-              <GraduationCap className="h-5 w-5" aria-hidden="true" />
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#CAE2D5] bg-[#EAF5F0] text-[#2E8B68] shadow-[0_2px_10px_-2px_rgba(46,139,104,0.25)]">
+              <Atom className="h-5 w-5" aria-hidden="true" />
             </span>
-            <span className="text-lg">Virtual Science Lab</span>
+            <span className="text-xl tracking-tight">Virtual Science Lab</span>
           </Link>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-[#4E6073]">
             Sign in with your school or platform account
           </p>
         </div>
 
-        <Card elevated>
-          <CardHeader>
+        <Card elevated className="overflow-hidden p-0 sm:p-0">
+          <CardHeader className="mb-0 border-b border-[#E3EFE8] bg-gradient-to-r from-[#EAF5F0] via-[#F4F9F6] to-white px-6 py-4">
             <CardTitle>Account Sign In</CardTitle>
           </CardHeader>
 
-          <CardContent>
+          <CardContent className="p-6">
             <form id="login-form" onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800"
+                  className="rounded-xl border border-[#F4CFD5] bg-[#FDF0F2] px-3.5 py-2.5 text-xs font-medium text-[#9C3244]"
                 >
                   {error}
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="email" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="email" className="block text-xs font-semibold text-[#1B2838]">
                   Email Address
                 </label>
                 <div className="relative">
                   <Mail
-                    className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+                    className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-[#6E7F91]"
                     aria-hidden="true"
                   />
                   <input
@@ -117,18 +119,18 @@ function LoginForm() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@school.edu"
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                    className="vsl-input h-10 w-full pr-3 pl-10 text-sm"
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="password" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="password" className="block text-xs font-semibold text-[#1B2838]">
                   Password
                 </label>
                 <div className="relative">
                   <Lock
-                    className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+                    className="pointer-events-none absolute top-3 left-3.5 h-4 w-4 text-[#6E7F91]"
                     aria-hidden="true"
                   />
                   <input
@@ -140,7 +142,7 @@ function LoginForm() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter your password"
-                    className="h-10 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                    className="vsl-input h-10 w-full pr-3 pl-10 text-sm"
                   />
                 </div>
               </div>
@@ -151,11 +153,11 @@ function LoginForm() {
             </form>
           </CardContent>
 
-          <CardFooter className="justify-between text-xs text-slate-500">
-            <Link href="/accept-invite" className="font-medium text-sky-700 hover:underline">
+          <CardFooter className="mt-0 justify-between bg-[#F8FBF9] px-6 py-3.5 text-xs text-[#6E7F91]">
+            <Link href="/accept-invite" className="font-semibold text-[#247154] hover:underline">
               Have an invite token?
             </Link>
-            <Link href="/" className="hover:underline">
+            <Link href="/" className="font-medium hover:text-[#1B2838] hover:underline">
               Platform Status
             </Link>
           </CardFooter>
@@ -169,7 +171,7 @@ export default function LoginPage() {
   return (
     <React.Suspense
       fallback={
-        <div className="flex min-h-dvh items-center justify-center bg-slate-50 text-sm text-slate-500">
+        <div className="vsl-shell-bg flex min-h-dvh items-center justify-center text-sm text-[#4E6073]">
           Loading sign-in form...
         </div>
       }

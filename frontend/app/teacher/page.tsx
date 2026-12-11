@@ -69,74 +69,84 @@ export default function TeacherDashboardPage() {
             aria-label="Teacher summary metrics"
             className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5"
           >
-            <Card>
+            <Card className="bg-gradient-to-br from-[#F0EFFA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Total Classes
                 </CardTitle>
-                <BookOpen className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#DBD8F2] bg-[#F0EFFA] text-[#555288]">
+                  <BookOpen className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.classes}</p>
-                <p className="mt-1 text-xs text-slate-500">Active assigned classes</p>
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.classes}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Active assigned classes</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EAF5F0]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Total Students
                 </CardTitle>
-                <GraduationCap className="h-4 w-4 text-emerald-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] text-[#2E8B68]">
+                  <GraduationCap className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{data.totals.students}</p>
-                <p className="mt-1 text-xs text-slate-500">Enrolled across your classes</p>
+                <p className="text-2xl font-bold text-[#1B2838]">{data.totals.students}</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Enrolled across your classes</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EDF4FA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Assigned Experiments
                 </CardTitle>
-                <ClipboardList className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CFE0F0] bg-[#EDF4FA] text-[#3D759B]">
+                  <ClipboardList className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {data.totals.assignedExperiments}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Across all your classes</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Across all your classes</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#FDF2EA]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Pending Submissions
                 </CardTitle>
-                <ClipboardCheck className="h-4 w-4 text-amber-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#F3D9C3] bg-[#FDF2EA] text-[#C4733B]">
+                  <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {data.totals.pendingSubmissions}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Awaiting teacher review</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Awaiting teacher review</p>
               </CardContent>
             </Card>
 
-            <Card>
+            <Card className="bg-gradient-to-br from-[#EAF5F0]/65 via-white to-white">
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-semibold text-[#4E6073]">
                   Recently Completed
                 </CardTitle>
-                <CheckCircle2 className="h-4 w-4 text-teal-600" aria-hidden="true" />
+                <span className="flex h-8 w-8 items-center justify-center rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] text-[#2E8B68]">
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                </span>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {data.totals.recentlyCompleted}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">Latest student lab completions</p>
+                <p className="mt-1 text-xs text-[#6E7F91]">Latest student lab completions</p>
               </CardContent>
             </Card>
           </section>
@@ -146,37 +156,37 @@ export default function TeacherDashboardPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Recently Completed Experiments</CardTitle>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-[#6E7F91]">
                     Latest student submissions across your authorized classes
                   </p>
                 </div>
                 <Link
                   href="/teacher/submissions"
-                  className="text-xs font-medium text-indigo-700 hover:underline"
+                  className="text-xs font-semibold text-[#464373] hover:underline"
                 >
                   Review Queue &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.recentCompleted.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No completed student experiments yet.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.recentCompleted.map((sub) => (
                       <li
                         key={sub._id}
                         className="flex items-center justify-between gap-3 py-2.5 text-xs"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-900">
+                          <p className="truncate font-semibold text-[#1B2838]">
                             {sub.studentId
                               ? `${sub.studentId.firstName} ${sub.studentId.lastName}`
                               : 'Student'}{' '}
                             &mdash; {sub.experimentId?.title ?? 'Experiment'}
                           </p>
-                          <p className="text-slate-500">
+                          <p className="text-[#6E7F91]">
                             {sub.classId?.name ?? 'Class'} &middot;{' '}
                             {new Date(sub.updatedAt).toLocaleDateString()}
                           </p>
@@ -200,35 +210,35 @@ export default function TeacherDashboardPage() {
               <CardHeader>
                 <div>
                   <CardTitle>Active Lab Assignments</CardTitle>
-                  <p className="text-xs text-slate-500">Upcoming due dates for your classes</p>
+                  <p className="text-xs text-[#6E7F91]">Upcoming due dates for your classes</p>
                 </div>
                 <Link
                   href="/teacher/assignments"
-                  className="text-xs font-medium text-indigo-700 hover:underline"
+                  className="text-xs font-semibold text-[#464373] hover:underline"
                 >
                   Manage Assignments &rarr;
                 </Link>
               </CardHeader>
               <CardContent>
                 {data.activeAssignments.length === 0 ? (
-                  <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                  <p className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                     No active assignments yet. Assign a lab from the Experiment Catalogue.
                   </p>
                 ) : (
-                  <ul className="divide-y divide-slate-100">
+                  <ul className="divide-y divide-[#EDF3EF]">
                     {data.activeAssignments.map((a) => (
                       <li
                         key={a._id}
                         className="flex items-center justify-between gap-3 py-2.5 text-xs"
                       >
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-slate-900">{a.title}</p>
-                          <p className="text-slate-500">
+                          <p className="truncate font-semibold text-[#1B2838]">{a.title}</p>
+                          <p className="text-[#6E7F91]">
                             {a.classId?.name ?? 'Class'} &middot;{' '}
                             {a.experimentId?.title ?? 'Experiment'}
                           </p>
                         </div>
-                        <span className="shrink-0 text-slate-600">
+                        <span className="shrink-0 text-[#4E6073]">
                           {a.dueDate ? `Due ${new Date(a.dueDate).toLocaleDateString()}` : 'No due date'}
                         </span>
                       </li>

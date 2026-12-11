@@ -9,17 +9,17 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const VARIANT_CLASSES: Record<NonNullable<ButtonProps['variant']>, string> = {
   primary:
-    'bg-sky-600 text-white hover:bg-sky-700 focus-visible:outline-sky-600 shadow-xs',
+    'bg-[#2E8B68] text-white hover:bg-[#247154] focus-visible:outline-[#2E8B68] shadow-[0_2px_10px_-2px_rgba(46,139,104,0.38)]',
   secondary:
-    'bg-slate-900 text-white hover:bg-slate-800 focus-visible:outline-slate-900 shadow-xs',
+    'bg-[#4F4B7A] text-white hover:bg-[#413D66] focus-visible:outline-[#4F4B7A] shadow-[0_2px_10px_-2px_rgba(79,75,122,0.3)]',
   outline:
-    'border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 focus-visible:outline-sky-600',
+    'border border-[#D5E1DA] bg-white text-[#1B2838] hover:border-[#BED1C6] hover:bg-[#F5F9F7] focus-visible:outline-[#2E8B68]',
   ghost:
-    'bg-transparent text-slate-700 hover:bg-slate-100 focus-visible:outline-sky-600',
+    'bg-transparent text-[#4E6073] hover:bg-[#EDF4F0] hover:text-[#1B2838] focus-visible:outline-[#2E8B68]',
 };
 
 const SIZE_CLASSES: Record<NonNullable<ButtonProps['size']>, string> = {
-  sm: 'h-8 px-3 text-xs gap-1.5',
+  sm: 'h-9 px-3.5 text-xs gap-1.5',
   md: 'h-10 px-4 text-sm gap-2',
   lg: 'h-11 px-5 text-base gap-2',
 };
@@ -44,7 +44,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         type={type}
         disabled={disabled || loading}
         className={cn(
-          'inline-flex items-center justify-center rounded-lg font-medium transition-colors',
+          'inline-flex items-center justify-center rounded-xl font-medium transition-all duration-150',
           'focus-visible:outline-2 focus-visible:outline-offset-2',
           'disabled:pointer-events-none disabled:opacity-50',
           VARIANT_CLASSES[variant],

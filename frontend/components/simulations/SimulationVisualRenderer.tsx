@@ -100,7 +100,7 @@ function PendulumCanvas({ snapshot }: { snapshot: PendulumVisualSnapshot }) {
   }, [snapshot]);
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E1EAE4] bg-gradient-to-b from-[#F4F8F6] to-white p-3.5">
       <canvas ref={canvasRef} width={380} height={240} className="w-full max-w-[380px] h-auto" />
     </div>
   );
@@ -113,7 +113,7 @@ function TitrationSvg({ snapshot }: { snapshot: TitrationVisualSnapshot }) {
   const flaskTopY = 228 - flaskLiquidHeight;
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E1EAE4] bg-gradient-to-b from-[#F4F8F6] to-white p-3.5">
       <svg viewBox="0 0 360 250" className="w-full max-w-[360px] h-auto" role="img" aria-label="Titration Apparatus">
         {/* Ring Stand */}
         <rect x="64" y="16" width="8" height="222" rx="2" fill="#475569" />
@@ -267,7 +267,7 @@ function EnzymeCanvas({ snapshot }: { snapshot: EnzymeVisualSnapshot }) {
   }, [snapshot]);
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E1EAE4] bg-gradient-to-b from-[#F4F8F6] to-white p-3.5">
       <canvas ref={canvasRef} width={380} height={246} className="w-full max-w-[380px] h-auto" />
     </div>
   );
@@ -278,7 +278,7 @@ function CircuitSvg({ snapshot }: { snapshot: CircuitVisualSnapshot }) {
   const wireColor = active ? '#0284c7' : '#94a3b8';
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-lg border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-3">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-[#E1EAE4] bg-gradient-to-b from-[#F4F8F6] to-white p-3.5">
       <svg viewBox="0 0 380 230" className="w-full max-w-[380px] h-auto" role="img" aria-label="DC Circuit Schematic">
         {/* Battery on Left */}
         <line x1="56" y1="60" x2="56" y2="100" stroke={wireColor} strokeWidth="3" />
@@ -407,10 +407,10 @@ function LiveSimulationChart({
   const lastPt = history[history.length - 1];
 
   return (
-    <div className="rounded-lg border border-slate-200 bg-white p-3">
+    <div className="rounded-2xl border border-[#E1EAE4] bg-white p-3.5">
       <div className="mb-1 flex items-center justify-between">
-        <p className="text-xs font-semibold text-slate-700">{chart.title}</p>
-        <span className="text-[11px] font-mono text-slate-500">{history.length} pts</span>
+        <p className="text-xs font-semibold text-[#1B2838]">{chart.title}</p>
+        <span className="text-[11px] font-mono text-[#6E7F91]">{history.length} pts</span>
       </div>
       <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-auto" role="img" aria-label={chart.title}>
         {/* Grid lines */}
@@ -419,7 +419,7 @@ function LiveSimulationChart({
           const val = maxY - (maxY - minY) * frac;
           return (
             <g key={frac}>
-              <line x1={padLeft} y1={y} x2={width - padRight} y2={y} stroke="#e2e8f0" strokeWidth="1" />
+              <line x1={padLeft} y1={y} x2={width - padRight} y2={y} stroke="#e3ece6" strokeWidth="1" />
               <text x={padLeft - 6} y={y + 3} textAnchor="end" fontSize="9.5" fill="#64748b" fontFamily="monospace">
                 {val.toFixed(1)}
               </text>
@@ -433,14 +433,14 @@ function LiveSimulationChart({
 
         {/* Data Polyline */}
         {history.length > 1 && (
-          <path d={pathD} fill="none" stroke="#0284c7" strokeWidth="2.2" strokeLinejoin="round" />
+          <path d={pathD} fill="none" stroke="#2E8B68" strokeWidth="2.2" strokeLinejoin="round" />
         )}
         {lastPt && (
           <circle
             cx={toSvgX(Number(lastPt[chart.xKey] ?? 0))}
             cy={toSvgY(Number(lastPt[chart.yKey] ?? 0))}
             r="4"
-            fill="#0369a1"
+            fill="#247154"
           />
         )}
 
@@ -480,14 +480,14 @@ export function SimulationVisualRenderer({
         {snapshot.kind === 'enzyme' && <EnzymeCanvas snapshot={snapshot} />}
         {snapshot.kind === 'circuit' && <CircuitSvg snapshot={snapshot} />}
         {snapshot.kind === 'generic' && (
-          <div className="flex h-56 flex-col items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-6 text-center">
-            <p className="text-sm font-semibold text-slate-800">{snapshot.title}</p>
-            <p className="mt-2 text-2xl font-bold font-mono text-sky-700">
+          <div className="flex h-56 flex-col items-center justify-center rounded-2xl border border-[#E1EAE4] bg-[#F8FBF9] p-6 text-center">
+            <p className="text-sm font-semibold text-[#1B2838]">{snapshot.title}</p>
+            <p className="mt-2 text-2xl font-bold font-mono text-[#2E8B68]">
               {snapshot.primaryMetricValue}
             </p>
-            <div className="mt-4 h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-slate-200">
+            <div className="mt-4 h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-[#E1EAE4]">
               <div
-                className="h-full bg-sky-600 transition-all duration-200"
+                className="h-full bg-[#2E8B68] transition-all duration-200"
                 style={{ width: `${snapshot.progressPct}%` }}
               />
             </div>
@@ -499,7 +499,7 @@ export function SimulationVisualRenderer({
         {chart ? (
           <LiveSimulationChart history={history} chart={chart} />
         ) : (
-          <div className="flex h-56 items-center justify-center rounded-lg border border-dashed border-slate-200 bg-slate-50 p-4 text-xs text-slate-500">
+          <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-[#CDDBD2] bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
             No time-series chart configured for this experiment.
           </div>
         )}

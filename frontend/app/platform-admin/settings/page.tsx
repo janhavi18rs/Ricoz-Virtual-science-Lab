@@ -148,7 +148,7 @@ export default function PlatformSettingsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <SlidersHorizontal className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <SlidersHorizontal className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                 <CardTitle>Platform Configuration</CardTitle>
               </div>
             </CardHeader>
@@ -166,7 +166,7 @@ export default function PlatformSettingsPage() {
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label htmlFor="s-name" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="s-name" className="block text-xs font-medium text-[#3B4D61]">
                     Platform Name
                   </label>
                   <input
@@ -174,11 +174,11 @@ export default function PlatformSettingsPage() {
                     required
                     value={settings.platformName}
                     onChange={(e) => setSettings({ ...settings, platformName: e.target.value })}
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                    className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="s-email" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="s-email" className="block text-xs font-medium text-[#3B4D61]">
                     Support Email
                   </label>
                   <input
@@ -187,14 +187,14 @@ export default function PlatformSettingsPage() {
                     required
                     value={settings.supportEmail}
                     onChange={(e) => setSettings({ ...settings, supportEmail: e.target.value })}
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                    className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                   />
                 </div>
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2">
                 <div className="space-y-1">
-                  <label htmlFor="s-max-stu" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="s-max-stu" className="block text-xs font-medium text-[#3B4D61]">
                     Default Max Students / School
                   </label>
                   <input
@@ -211,11 +211,11 @@ export default function PlatformSettingsPage() {
                         },
                       })
                     }
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                    className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label htmlFor="s-max-tch" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="s-max-tch" className="block text-xs font-medium text-[#3B4D61]">
                     Default Max Teachers / School
                   </label>
                   <input
@@ -232,18 +232,18 @@ export default function PlatformSettingsPage() {
                         },
                       })
                     }
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                    className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-medium text-slate-700">Enabled Laboratory Disciplines</p>
+                <p className="text-xs font-medium text-[#3B4D61]">Enabled Laboratory Disciplines</p>
                 <div className="flex flex-wrap gap-3">
                   {ALL_SUBJECTS.map((subject) => (
                     <label
                       key={subject}
-                      className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium capitalize text-slate-800"
+                      className="inline-flex items-center gap-2 rounded-lg border border-[#E1EAE4] bg-[#F8FBF9] px-3 py-1.5 text-xs font-medium capitalize text-[#27384B]"
                     >
                       <input
                         type="checkbox"
@@ -256,9 +256,9 @@ export default function PlatformSettingsPage() {
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-slate-100 pt-3 text-xs">
+              <div className="space-y-2 border-t border-[#EDF3EF] pt-3 text-xs">
                 <label className="flex items-center justify-between gap-3">
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-[#3B4D61]">
                     Require content review approval before publishing
                   </span>
                   <input
@@ -273,7 +273,7 @@ export default function PlatformSettingsPage() {
                   />
                 </label>
                 <label className="flex items-center justify-between gap-3">
-                  <span className="font-medium text-slate-700">
+                  <span className="font-medium text-[#3B4D61]">
                     Allow self-guided student lab exploration
                   </span>
                   <input
@@ -301,18 +301,18 @@ export default function PlatformSettingsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <Shield className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <Shield className="h-4 w-4 text-[#555288]" aria-hidden="true" />
                 <CardTitle>Administrative Permissions</CardTitle>
               </div>
             </CardHeader>
             <CardContent className="flex flex-col justify-between space-y-4">
               <div className="space-y-3 text-xs">
-                <label className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 p-3">
+                <label className="flex items-start justify-between gap-3 rounded-lg border border-[#E1EAE4] p-3">
                   <div>
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-[#1B2838]">
                       School Admin Direct User Creation
                     </p>
-                    <p className="text-slate-500">
+                    <p className="text-[#6E7F91]">
                       Allow school administrators to create teacher/student accounts directly.
                     </p>
                   </div>
@@ -331,10 +331,10 @@ export default function PlatformSettingsPage() {
                   />
                 </label>
 
-                <label className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 p-3">
+                <label className="flex items-start justify-between gap-3 rounded-lg border border-[#E1EAE4] p-3">
                   <div>
-                    <p className="font-medium text-slate-900">School Admin Email Invitations</p>
-                    <p className="text-slate-500">
+                    <p className="font-medium text-[#1B2838]">School Admin Email Invitations</p>
+                    <p className="text-[#6E7F91]">
                       Allow school administrators to issue onboarding invite tokens.
                     </p>
                   </div>
@@ -353,12 +353,12 @@ export default function PlatformSettingsPage() {
                   />
                 </label>
 
-                <label className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 p-3">
+                <label className="flex items-start justify-between gap-3 rounded-lg border border-[#E1EAE4] p-3">
                   <div>
-                    <p className="font-medium text-slate-900">
+                    <p className="font-medium text-[#1B2838]">
                       Teacher Custom Assignment Instructions
                     </p>
-                    <p className="text-slate-500">
+                    <p className="text-[#6E7F91]">
                       Permit teachers to customize lab instructions when assigning experiments.
                     </p>
                   </div>
@@ -377,10 +377,10 @@ export default function PlatformSettingsPage() {
                   />
                 </label>
 
-                <label className="flex items-start justify-between gap-3 rounded-lg border border-slate-200 p-3">
+                <label className="flex items-start justify-between gap-3 rounded-lg border border-[#E1EAE4] p-3">
                   <div>
-                    <p className="font-medium text-slate-900">Student Lab Report Exports</p>
-                    <p className="text-slate-500">
+                    <p className="font-medium text-[#1B2838]">Student Lab Report Exports</p>
+                    <p className="text-[#6E7F91]">
                       Allow students to export recorded observations and results.
                     </p>
                   </div>
@@ -400,7 +400,7 @@ export default function PlatformSettingsPage() {
                 </label>
               </div>
 
-              <div className="flex justify-end border-t border-slate-100 pt-3">
+              <div className="flex justify-end border-t border-[#EDF3EF] pt-3">
                 <Button type="submit" size="sm" loading={saving}>
                   <Save className="h-3.5 w-3.5" aria-hidden="true" />
                   Save Settings &amp; Permissions
@@ -416,7 +416,7 @@ export default function PlatformSettingsPage() {
         <CardHeader className="flex-wrap gap-3">
           <div>
             <CardTitle>Platform Audit Logs</CardTitle>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-[#6E7F91]">
               Immutable trail of administrative actions across schools, users, experiments, and
               settings
             </p>
@@ -424,7 +424,7 @@ export default function PlatformSettingsPage() {
           <div className="flex flex-wrap gap-2">
             <div className="relative">
               <Search
-                className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+                className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
                 aria-hidden="true"
               />
               <input
@@ -436,7 +436,7 @@ export default function PlatformSettingsPage() {
                 }}
                 placeholder="Search audit logs..."
                 aria-label="Search audit logs"
-                className="h-9 rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+                className="h-9 rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
               />
             </div>
 
@@ -449,7 +449,7 @@ export default function PlatformSettingsPage() {
                 );
                 setLogsPage(1);
               }}
-              className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+              className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
             >
               <option value="">All Targets</option>
               <option value="school">School</option>
@@ -473,10 +473,10 @@ export default function PlatformSettingsPage() {
               />
             </div>
           ) : (
-            <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+            <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
               <div tabIndex={0} role="region" aria-label="Audit logs table" className="overflow-x-auto">
                 <table className="w-full border-collapse text-left text-sm">
-                  <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                  <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                     <tr>
                       <th className="px-4 py-3">Timestamp</th>
                       <th className="px-4 py-3">Action</th>
@@ -485,20 +485,20 @@ export default function PlatformSettingsPage() {
                       <th className="px-4 py-3">Summary</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-100">
+                  <tbody className="divide-y divide-[#EDF3EF]">
                     {logs.map((log) => (
-                      <tr key={log._id} className="hover:bg-slate-50/70">
-                        <td className="px-4 py-3 text-xs whitespace-nowrap text-slate-500">
+                      <tr key={log._id} className="hover:bg-[#F4F8F6]/70">
+                        <td className="px-4 py-3 text-xs whitespace-nowrap text-[#6E7F91]">
                           {new Date(log.createdAt).toLocaleString()}
                         </td>
-                        <td className="px-4 py-3 text-xs font-semibold text-slate-800">
+                        <td className="px-4 py-3 text-xs font-semibold text-[#27384B]">
                           {log.action}
                         </td>
                         <td className="px-4 py-3">
                           <StatusBadge tone="neutral" label={log.targetType} />
                         </td>
-                        <td className="px-4 py-3 text-xs text-slate-700">{log.actorEmail}</td>
-                        <td className="px-4 py-3 text-xs text-slate-700">{log.summary}</td>
+                        <td className="px-4 py-3 text-xs text-[#3B4D61]">{log.actorEmail}</td>
+                        <td className="px-4 py-3 text-xs text-[#3B4D61]">{log.summary}</td>
                       </tr>
                     ))}
                   </tbody>

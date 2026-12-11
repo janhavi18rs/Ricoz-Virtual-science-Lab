@@ -141,26 +141,26 @@ export default function SchoolSettingsPage() {
               />
             </CardHeader>
             <CardContent>
-              <dl className="grid grid-cols-2 gap-4 rounded-lg bg-slate-50 p-4 text-xs sm:grid-cols-4">
+              <dl className="grid grid-cols-2 gap-4 rounded-lg bg-[#F8FBF9] p-4 text-xs sm:grid-cols-4">
                 <div>
-                  <dt className="text-slate-500">School Code</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">{school.code}</dd>
+                  <dt className="text-[#6E7F91]">School Code</dt>
+                  <dd className="mt-0.5 font-semibold text-[#1B2838]">{school.code}</dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Subscription Tier</dt>
-                  <dd className="mt-0.5 font-semibold capitalize text-slate-900">
+                  <dt className="text-[#6E7F91]">Subscription Tier</dt>
+                  <dd className="mt-0.5 font-semibold capitalize text-[#1B2838]">
                     {school.subscriptionTier}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Student Capacity</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">
+                  <dt className="text-[#6E7F91]">Student Capacity</dt>
+                  <dd className="mt-0.5 font-semibold text-[#1B2838]">
                     {school.maxStudents} max
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-slate-500">Teacher Capacity</dt>
-                  <dd className="mt-0.5 font-semibold text-slate-900">
+                  <dt className="text-[#6E7F91]">Teacher Capacity</dt>
+                  <dd className="mt-0.5 font-semibold text-[#1B2838]">
                     {school.maxTeachers} max
                   </dd>
                 </div>
@@ -186,7 +186,7 @@ export default function SchoolSettingsPage() {
                 )}
 
                 <div className="space-y-1">
-                  <label htmlFor="ss-name" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="ss-name" className="block text-xs font-medium text-[#3B4D61]">
                     School Name
                   </label>
                   <input
@@ -194,13 +194,13 @@ export default function SchoolSettingsPage() {
                     required
                     value={form.name}
                     onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))}
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                    className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                   />
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <label htmlFor="ss-email" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="ss-email" className="block text-xs font-medium text-[#3B4D61]">
                       Contact Email
                     </label>
                     <input
@@ -209,49 +209,49 @@ export default function SchoolSettingsPage() {
                       required
                       value={form.contactEmail}
                       onChange={(e) => setForm((f) => ({ ...f, contactEmail: e.target.value }))}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                      className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="ss-phone" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="ss-phone" className="block text-xs font-medium text-[#3B4D61]">
                       Phone
                     </label>
                     <input
                       id="ss-phone"
                       value={form.phone}
                       onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                      className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <label htmlFor="ss-country" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="ss-country" className="block text-xs font-medium text-[#3B4D61]">
                       Country
                     </label>
                     <input
                       id="ss-country"
                       value={form.country}
                       onChange={(e) => setForm((f) => ({ ...f, country: e.target.value }))}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                      className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="ss-address" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="ss-address" className="block text-xs font-medium text-[#3B4D61]">
                       Address
                     </label>
                     <input
                       id="ss-address"
                       value={form.address}
                       onChange={(e) => setForm((f) => ({ ...f, address: e.target.value }))}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                      className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="ss-desc" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="ss-desc" className="block text-xs font-medium text-[#3B4D61]">
                     School Description
                   </label>
                   <textarea
@@ -259,7 +259,7 @@ export default function SchoolSettingsPage() {
                     rows={3}
                     value={form.description}
                     onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
-                    className="w-full rounded-lg border border-slate-300 p-2.5 text-sm"
+                    className="w-full rounded-lg border border-[#CDDBD2] p-2.5 text-sm"
                   />
                 </div>
               </CardContent>
@@ -268,14 +268,14 @@ export default function SchoolSettingsPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                  <SlidersHorizontal className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                   <CardTitle>Permitted School-Level Settings</CardTitle>
                 </div>
               </CardHeader>
               <CardContent className="flex flex-col justify-between space-y-4">
                 <div className="space-y-4">
                   <div className="space-y-1">
-                    <label htmlFor="ss-year" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="ss-year" className="block text-xs font-medium text-[#3B4D61]">
                       Default Academic Year
                     </label>
                     <input
@@ -285,19 +285,19 @@ export default function SchoolSettingsPage() {
                       onChange={(e) =>
                         setForm((f) => ({ ...f, defaultAcademicYear: e.target.value }))
                       }
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                      className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <p className="text-xs font-medium text-slate-700">
+                    <p className="text-xs font-medium text-[#3B4D61]">
                       Active Laboratory Subjects
                     </p>
                     <div className="flex flex-wrap gap-2.5">
                       {SUBJECTS.map((subj) => (
                         <label
                           key={subj}
-                          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium capitalize text-slate-800"
+                          className="inline-flex items-center gap-2 rounded-lg border border-[#E1EAE4] bg-[#F8FBF9] px-3 py-1.5 text-xs font-medium capitalize text-[#27384B]"
                         >
                           <input
                             type="checkbox"
@@ -310,9 +310,9 @@ export default function SchoolSettingsPage() {
                     </div>
                   </div>
 
-                  <div className="space-y-2.5 border-t border-slate-100 pt-3 text-xs">
+                  <div className="space-y-2.5 border-t border-[#EDF3EF] pt-3 text-xs">
                     <label className="flex items-center justify-between gap-3">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-[#3B4D61]">
                         Allow students to explore unassigned published labs
                       </span>
                       <input
@@ -328,7 +328,7 @@ export default function SchoolSettingsPage() {
                     </label>
 
                     <label className="flex items-center justify-between gap-3">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-[#3B4D61]">
                         Require teacher approval for late lab submissions
                       </span>
                       <input
@@ -345,7 +345,7 @@ export default function SchoolSettingsPage() {
                   </div>
                 </div>
 
-                <div className="flex justify-end border-t border-slate-100 pt-3">
+                <div className="flex justify-end border-t border-[#EDF3EF] pt-3">
                   <Button type="submit" size="sm" loading={saving}>
                     <Save className="h-3.5 w-3.5" aria-hidden="true" />
                     Save School Settings

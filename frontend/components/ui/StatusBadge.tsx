@@ -10,10 +10,10 @@ interface StatusBadgeProps {
 }
 
 const TONE_STYLES: Record<StatusTone, string> = {
-  healthy: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  warning: 'border-amber-200 bg-amber-50 text-amber-800',
-  error: 'border-rose-200 bg-rose-50 text-rose-800',
-  neutral: 'border-slate-200 bg-slate-100 text-slate-700',
+  healthy: 'border-[#CAE2D5] bg-[#EAF5F0] text-[#1F644A]',
+  warning: 'border-[#F3D9C3] bg-[#FDF2EA] text-[#965222]',
+  error: 'border-[#F4CFD5] bg-[#FDF0F2] text-[#A23548]',
+  neutral: 'border-[#DDE6E0] bg-[#F3F7F5] text-[#4E6073]',
 };
 
 const TONE_ICONS: Record<StatusTone, typeof CheckCircle2> = {

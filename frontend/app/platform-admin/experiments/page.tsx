@@ -239,7 +239,7 @@ export default function PlatformExperimentsPage() {
         <CardContent className="grid gap-3 sm:grid-cols-4">
           <div className="relative sm:col-span-2">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -251,7 +251,7 @@ export default function PlatformExperimentsPage() {
               }}
               placeholder="Search experiment title, slug, or summary..."
               aria-label="Search experiments"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -262,7 +262,7 @@ export default function PlatformExperimentsPage() {
               setSubjectFilter(e.target.value as LabSubject | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Subjects</option>
             <option value="physics">Physics</option>
@@ -277,7 +277,7 @@ export default function PlatformExperimentsPage() {
               setStatusFilter(e.target.value as ExperimentStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="draft">Draft</option>
@@ -303,10 +303,10 @@ export default function PlatformExperimentsPage() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Experiments catalog table" className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">Experiment</th>
                   <th className="px-4 py-3">Subject</th>
@@ -315,18 +315,18 @@ export default function PlatformExperimentsPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {experiments.map((exp) => (
-                  <tr key={exp._id} className="hover:bg-slate-50/70">
+                  <tr key={exp._id} className="hover:bg-[#F4F8F6]/70">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">{exp.title}</p>
-                      <p className="text-xs text-slate-500">
+                      <p className="font-medium text-[#1B2838]">{exp.title}</p>
+                      <p className="text-xs text-[#6E7F91]">
                         {exp.difficulty} &middot; {exp.estimatedDurationMinutes}m &middot;{' '}
                         {exp.gradeLevels.join(', ')}
                       </p>
                     </td>
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium capitalize text-slate-700">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-[#EDF3EF] px-2 py-0.5 text-xs font-medium capitalize text-[#3B4D61]">
                         <FlaskConical className="h-3 w-3" aria-hidden="true" />
                         {exp.subject}
                       </span>
@@ -416,7 +416,7 @@ export default function PlatformExperimentsPage() {
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1 sm:col-span-2">
-              <label htmlFor="exp-title" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="exp-title" className="block text-xs font-medium text-[#3B4D61]">
                 Experiment Title
               </label>
               <input
@@ -424,12 +424,12 @@ export default function PlatformExperimentsPage() {
                 required
                 value={formState.title}
                 onChange={(e) => setFormState((s) => ({ ...s, title: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="exp-subject" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="exp-subject" className="block text-xs font-medium text-[#3B4D61]">
                 Discipline
               </label>
               <select
@@ -438,7 +438,7 @@ export default function PlatformExperimentsPage() {
                 onChange={(e) =>
                   setFormState((s) => ({ ...s, subject: e.target.value as LabSubject }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
               >
                 <option value="physics">Physics</option>
                 <option value="chemistry">Chemistry</option>
@@ -447,7 +447,7 @@ export default function PlatformExperimentsPage() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="exp-difficulty" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="exp-difficulty" className="block text-xs font-medium text-[#3B4D61]">
                 Difficulty
               </label>
               <select
@@ -459,7 +459,7 @@ export default function PlatformExperimentsPage() {
                     difficulty: e.target.value as ExperimentDifficulty,
                   }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
               >
                 <option value="beginner">Beginner</option>
                 <option value="intermediate">Intermediate</option>
@@ -468,7 +468,7 @@ export default function PlatformExperimentsPage() {
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="exp-simkey" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="exp-simkey" className="block text-xs font-medium text-[#3B4D61]">
                 Simulation Key
               </label>
               <input
@@ -477,12 +477,12 @@ export default function PlatformExperimentsPage() {
                 value={formState.simulationKey}
                 onChange={(e) => setFormState((s) => ({ ...s, simulationKey: e.target.value }))}
                 placeholder="e.g. pendulum-gravity"
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="exp-duration" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="exp-duration" className="block text-xs font-medium text-[#3B4D61]">
                 Duration (minutes)
               </label>
               <input
@@ -497,25 +497,25 @@ export default function PlatformExperimentsPage() {
                     estimatedDurationMinutes: Number(e.target.value),
                   }))
                 }
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="exp-grades" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="exp-grades" className="block text-xs font-medium text-[#3B4D61]">
               Grade Levels (comma-separated)
             </label>
             <input
               id="exp-grades"
               value={formState.gradeLevelsText}
               onChange={(e) => setFormState((s) => ({ ...s, gradeLevelsText: e.target.value }))}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="exp-summary" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="exp-summary" className="block text-xs font-medium text-[#3B4D61]">
               Short Summary
             </label>
             <input
@@ -524,12 +524,12 @@ export default function PlatformExperimentsPage() {
               minLength={10}
               value={formState.summary}
               onChange={(e) => setFormState((s) => ({ ...s, summary: e.target.value }))}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="exp-desc" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="exp-desc" className="block text-xs font-medium text-[#3B4D61]">
               Full Description
             </label>
             <textarea
@@ -539,12 +539,12 @@ export default function PlatformExperimentsPage() {
               rows={3}
               value={formState.description}
               onChange={(e) => setFormState((s) => ({ ...s, description: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 p-3 text-sm"
+              className="w-full rounded-lg border border-[#CDDBD2] p-3 text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="exp-steps" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="exp-steps" className="block text-xs font-medium text-[#3B4D61]">
               Procedure Steps (one step per line)
             </label>
             <textarea
@@ -552,11 +552,11 @@ export default function PlatformExperimentsPage() {
               rows={3}
               value={formState.procedureText}
               onChange={(e) => setFormState((s) => ({ ...s, procedureText: e.target.value }))}
-              className="w-full rounded-lg border border-slate-300 p-3 text-sm"
+              className="w-full rounded-lg border border-[#CDDBD2] p-3 text-sm"
             />
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setFormOpen(false)}>
               Cancel
             </Button>

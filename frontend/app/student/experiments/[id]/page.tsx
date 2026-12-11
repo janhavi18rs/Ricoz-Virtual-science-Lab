@@ -66,7 +66,7 @@ function ExperimentDetailsContent() {
         <div className="flex items-center gap-2">
           <Link
             href="/student/experiments"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#CDDBD2] bg-white px-3 text-xs font-medium text-[#3B4D61] hover:bg-[#F4F8F6]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Catalogue
@@ -74,7 +74,7 @@ function ExperimentDetailsContent() {
           {experiment && (
             <Link
               href={playerHref}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-sky-600 px-3.5 text-xs font-medium text-white hover:bg-sky-700"
+              className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2E8B68] px-3.5 text-xs font-medium text-white hover:bg-[#247154]"
             >
               <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
               Start Experiment
@@ -99,8 +99,8 @@ function ExperimentDetailsContent() {
                 <StatusBadge tone="neutral" label={experiment.topic || 'General'} />
                 <StatusBadge tone="healthy" label={experiment.difficulty} />
               </div>
-              <div className="flex items-center gap-2 font-medium text-slate-700">
-                <Clock className="h-4 w-4 text-sky-600" aria-hidden="true" />
+              <div className="flex items-center gap-2 font-medium text-[#3B4D61]">
+                <Clock className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                 <span>Estimated Completion Time: {experiment.estimatedDurationMinutes} minutes</span>
               </div>
             </CardContent>
@@ -117,21 +117,21 @@ function ExperimentDetailsContent() {
               </CardHeader>
               <CardContent className="space-y-4 text-xs leading-relaxed">
                 {experiment.learningObjectives.length === 0 ? (
-                  <p className="text-slate-500">No specific learning objectives listed.</p>
+                  <p className="text-[#6E7F91]">No specific learning objectives listed.</p>
                 ) : (
-                  <ul className="list-disc space-y-1.5 pl-5 text-slate-700">
+                  <ul className="list-disc space-y-1.5 pl-5 text-[#3B4D61]">
                     {experiment.learningObjectives.map((obj, idx) => (
                       <li key={idx}>{obj}</li>
                     ))}
                   </ul>
                 )}
 
-                <div className="border-t border-slate-100 pt-3">
-                  <h3 className="mb-1.5 font-semibold text-slate-900">Prerequisites</h3>
+                <div className="border-t border-[#EDF3EF] pt-3">
+                  <h3 className="mb-1.5 font-semibold text-[#1B2838]">Prerequisites</h3>
                   {!experiment.prerequisites || experiment.prerequisites.length === 0 ? (
-                    <p className="text-slate-500">No special prerequisites required.</p>
+                    <p className="text-[#6E7F91]">No special prerequisites required.</p>
                   ) : (
-                    <ul className="list-disc space-y-1 pl-5 text-slate-700">
+                    <ul className="list-disc space-y-1 pl-5 text-[#3B4D61]">
                       {experiment.prerequisites.map((pre, idx) => (
                         <li key={idx}>{pre}</li>
                       ))}
@@ -167,14 +167,14 @@ function ExperimentDetailsContent() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <BookOpen className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                 <CardTitle>Theory &amp; Scientific Background</CardTitle>
               </div>
             </CardHeader>
-            <CardContent className="space-y-3 text-sm leading-relaxed text-slate-700">
+            <CardContent className="space-y-3 text-sm leading-relaxed text-[#3B4D61]">
               <p>{experiment.description}</p>
               {experiment.theory && (
-                <div className="rounded-lg bg-slate-50 p-4 text-xs leading-relaxed text-slate-800">
+                <div className="rounded-lg bg-[#F8FBF9] p-4 text-xs leading-relaxed text-[#27384B]">
                   {experiment.theory}
                 </div>
               )}
@@ -185,20 +185,20 @@ function ExperimentDetailsContent() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <ListChecks className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <ListChecks className="h-4 w-4 text-[#555288]" aria-hidden="true" />
                 <CardTitle>Step-by-Step Instructions</CardTitle>
               </div>
               <Link
                 href={playerHref}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-sky-600 px-3 text-xs font-medium text-white hover:bg-sky-700"
+                className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#2E8B68] px-3 text-xs font-medium text-white hover:bg-[#247154]"
               >
                 <FlaskConical className="h-3.5 w-3.5" aria-hidden="true" />
                 Open Interactive Lab Player
               </Link>
             </CardHeader>
-            <CardContent className="text-xs leading-relaxed text-slate-700">
+            <CardContent className="text-xs leading-relaxed text-[#3B4D61]">
               {experiment.procedureSteps.length === 0 ? (
-                <p className="text-slate-500">Launch the experiment player to explore parameters interactively.</p>
+                <p className="text-[#6E7F91]">Launch the experiment player to explore parameters interactively.</p>
               ) : (
                 <ol className="list-decimal space-y-2 pl-5">
                   {experiment.procedureSteps.map((step, idx) => (

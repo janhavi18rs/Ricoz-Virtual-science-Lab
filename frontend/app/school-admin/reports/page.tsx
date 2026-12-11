@@ -133,13 +133,13 @@ export default function SchoolReportsPage() {
           <section aria-label="School usage summary" className="grid gap-3 sm:grid-cols-4">
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Total Lab Runs
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">{reports.summary.totalRuns}</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-2xl font-bold text-[#1B2838]">{reports.summary.totalRuns}</p>
+                <p className="text-[11px] text-[#6E7F91]">
                   {reports.summary.completedRuns} completed
                 </p>
               </CardContent>
@@ -147,7 +147,7 @@ export default function SchoolReportsPage() {
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Completion Rate
                 </CardTitle>
               </CardHeader>
@@ -155,21 +155,21 @@ export default function SchoolReportsPage() {
                 <p className="text-2xl font-bold text-emerald-700">
                   {reports.summary.completionRate}%
                 </p>
-                <p className="text-[11px] text-slate-500">Across filtered school runs</p>
+                <p className="text-[11px] text-[#6E7F91]">Across filtered school runs</p>
               </CardContent>
             </Card>
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   Student Participation
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-sky-700">
+                <p className="text-2xl font-bold text-[#247154]">
                   {reports.summary.participationRate}%
                 </p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[#6E7F91]">
                   {reports.summary.activeStudents} / {reports.summary.totalStudents} students active
                 </p>
               </CardContent>
@@ -177,15 +177,15 @@ export default function SchoolReportsPage() {
 
             <Card>
               <CardHeader className="mb-1">
-                <CardTitle className="text-xs font-medium text-slate-500">
+                <CardTitle className="text-xs font-medium text-[#6E7F91]">
                   School Average Score
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-2xl font-bold text-slate-900">
+                <p className="text-2xl font-bold text-[#1B2838]">
                   {reports.summary.avgScore !== null ? `${reports.summary.avgScore}%` : '—'}
                 </p>
-                <p className="text-[11px] text-slate-500">Mean evaluated assessment score</p>
+                <p className="text-[11px] text-[#6E7F91]">Mean evaluated assessment score</p>
               </CardContent>
             </Card>
           </section>
@@ -195,7 +195,7 @@ export default function SchoolReportsPage() {
             <Card>
               <CardHeader>
                 <div className="flex items-center gap-2">
-                  <TrendingUp className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                  <TrendingUp className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                   <CardTitle>Experiment Completion Trends</CardTitle>
                 </div>
               </CardHeader>
@@ -234,10 +234,10 @@ export default function SchoolReportsPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="Experiment completion statistics" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">Experiment</th>
                           <th className="px-4 py-3">Subject</th>
@@ -246,18 +246,18 @@ export default function SchoolReportsPage() {
                           <th className="px-4 py-3">Avg Score / Time</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {reports.experimentStats.map((exp) => (
-                          <tr key={exp.experimentId} className="hover:bg-slate-50/70">
-                            <td className="px-4 py-3 font-medium text-slate-900">{exp.title}</td>
-                            <td className="px-4 py-3 capitalize text-slate-700">{exp.subject}</td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                          <tr key={exp.experimentId} className="hover:bg-[#F4F8F6]/70">
+                            <td className="px-4 py-3 font-medium text-[#1B2838]">{exp.title}</td>
+                            <td className="px-4 py-3 capitalize text-[#3B4D61]">{exp.subject}</td>
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {exp.totalRuns} ({exp.completedRuns})
                             </td>
                             <td className="px-4 py-3 text-xs font-semibold text-emerald-700">
                               {exp.completionRate}%
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-600">
+                            <td className="px-4 py-3 text-xs text-[#4E6073]">
                               {exp.avgScore !== null ? `${exp.avgScore}%` : '—'} &middot;{' '}
                               {exp.avgDurationMinutes}m
                             </td>
@@ -275,7 +275,7 @@ export default function SchoolReportsPage() {
           <Card>
             <CardHeader>
               <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                <BookOpen className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                 <CardTitle>Class-Level Activity</CardTitle>
               </div>
             </CardHeader>
@@ -288,10 +288,10 @@ export default function SchoolReportsPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="Class activity table" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">Class</th>
                           <th className="px-4 py-3">Teachers</th>
@@ -300,29 +300,29 @@ export default function SchoolReportsPage() {
                           <th className="px-4 py-3">Completion</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {reports.classActivity.map((cls) => (
-                          <tr key={cls.classId} className="hover:bg-slate-50/70">
+                          <tr key={cls.classId} className="hover:bg-[#F4F8F6]/70">
                             <td className="px-4 py-3">
-                              <p className="font-medium text-slate-900">{cls.name}</p>
-                              <p className="text-xs capitalize text-slate-500">
+                              <p className="font-medium text-[#1B2838]">{cls.name}</p>
+                              <p className="text-xs capitalize text-[#6E7F91]">
                                 {cls.subject.replace('_', ' ')} &middot; {cls.gradeLevel}
                               </p>
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {cls.teachers.length > 0 ? cls.teachers.join(', ') : 'Unassigned'}
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {cls.studentsCount}
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {cls.assignedExperiments}
                             </td>
                             <td className="px-4 py-3 text-xs">
-                              <span className="font-semibold text-slate-900">
+                              <span className="font-semibold text-[#1B2838]">
                                 {cls.completionRate}%
                               </span>{' '}
-                              <span className="text-slate-500">
+                              <span className="text-[#6E7F91]">
                                 ({cls.completedRuns}/{cls.totalRuns})
                               </span>
                             </td>
@@ -340,12 +340,12 @@ export default function SchoolReportsPage() {
           <Card>
             <CardHeader className="flex-wrap gap-3">
               <div className="flex items-center gap-2">
-                <Users className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+                <Users className="h-4 w-4 text-[#555288]" aria-hidden="true" />
                 <CardTitle>Student Participation</CardTitle>
               </div>
               <div className="relative w-full sm:w-64">
                 <Search
-                  className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+                  className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
                   aria-hidden="true"
                 />
                 <input
@@ -357,7 +357,7 @@ export default function SchoolReportsPage() {
                   }}
                   placeholder="Search students..."
                   aria-label="Search student participation"
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
                 />
               </div>
             </CardHeader>
@@ -370,10 +370,10 @@ export default function SchoolReportsPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="Student participation table" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">Student</th>
                           <th className="px-4 py-3">Classes</th>
@@ -383,22 +383,22 @@ export default function SchoolReportsPage() {
                           <th className="px-4 py-3">Last Active</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {pagedStudents.map((st) => (
-                          <tr key={st.studentId} className="hover:bg-slate-50/70">
+                          <tr key={st.studentId} className="hover:bg-[#F4F8F6]/70">
                             <td className="px-4 py-3">
-                              <p className="font-medium text-slate-900">{st.name}</p>
-                              <p className="text-xs text-slate-500">
+                              <p className="font-medium text-[#1B2838]">{st.name}</p>
+                              <p className="text-xs text-[#6E7F91]">
                                 {st.email} &middot; {st.gradeOrSubject}
                               </p>
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {st.enrolledClasses}
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-700">
+                            <td className="px-4 py-3 text-xs text-[#3B4D61]">
                               {st.totalRuns} ({st.completedRuns})
                             </td>
-                            <td className="px-4 py-3 text-xs font-medium text-slate-900">
+                            <td className="px-4 py-3 text-xs font-medium text-[#1B2838]">
                               {st.avgScore !== null ? `${st.avgScore}%` : '—'}
                             </td>
                             <td className="px-4 py-3">
@@ -413,7 +413,7 @@ export default function SchoolReportsPage() {
                                 label={st.status}
                               />
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-500">
+                            <td className="px-4 py-3 text-xs text-[#6E7F91]">
                               {st.lastActivityAt
                                 ? new Date(st.lastActivityAt).toLocaleDateString()
                                 : 'No activity'}

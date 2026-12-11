@@ -268,7 +268,7 @@ function PlayerWorkspace() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             href={experiment ? `/student/experiments/${experiment._id}` : '/student/experiments'}
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-xs font-medium text-slate-700 hover:bg-slate-50"
+            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#CDDBD2] bg-white px-3 text-xs font-medium text-[#3B4D61] hover:bg-[#F4F8F6]"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Details
@@ -327,7 +327,7 @@ function PlayerWorkspace() {
                 'rounded-xl border px-4 py-2.5 text-xs font-medium',
                 banner.tone === 'error'
                   ? 'border-rose-200 bg-rose-50 text-rose-800'
-                  : 'border-sky-200 bg-sky-50 text-sky-900'
+                  : 'border-[#CAE2D5] bg-[#EAF5F0] text-sky-900'
               )}
             >
               {banner.text}
@@ -335,7 +335,7 @@ function PlayerWorkspace() {
           )}
 
           {assignmentInstructions && (
-            <div className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-3 text-xs text-indigo-950">
+            <div className="rounded-xl border border-[#DBD8F2] bg-[#F0EFFA] px-4 py-3 text-xs text-indigo-950">
               <span className="font-semibold">Teacher Instructions:</span> {assignmentInstructions}
             </div>
           )}
@@ -361,7 +361,7 @@ function PlayerWorkspace() {
 
             {/* Right: Lab Guide, Observations & Submission */}
             <Card>
-              <CardHeader className="border-b border-slate-100 pb-3">
+              <CardHeader className="border-b border-[#EDF3EF] pb-3">
                 <div role="tablist" aria-label="Lab notebook sections" className="flex flex-wrap gap-1.5">
                   {[
                     { key: 'observations' as const, label: `Observations (${observations.length})` },
@@ -377,8 +377,8 @@ function PlayerWorkspace() {
                       className={cn(
                         'rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
                         activeTab === tab.key
-                          ? 'bg-sky-600 text-white'
-                          : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                          ? 'bg-[#2E8B68] text-white'
+                          : 'bg-[#EDF3EF] text-[#3B4D61] hover:bg-slate-200'
                       )}
                     >
                       {tab.label}
@@ -391,16 +391,16 @@ function PlayerWorkspace() {
                 {activeTab === 'guide' && (
                   <div className="space-y-3">
                     <div>
-                      <h3 className="font-semibold text-slate-900">Safety Rules</h3>
-                      <ul className="mt-1 list-disc space-y-1 pl-4 text-slate-600">
+                      <h3 className="font-semibold text-[#1B2838]">Safety Rules</h3>
+                      <ul className="mt-1 list-disc space-y-1 pl-4 text-[#4E6073]">
                         {experiment.safetyInstructions.map((s, i) => (
                           <li key={i}>{s}</li>
                         ))}
                       </ul>
                     </div>
                     <div>
-                      <h3 className="font-semibold text-slate-900">Procedure Steps</h3>
-                      <ol className="mt-1 list-decimal space-y-1 pl-4 text-slate-600">
+                      <h3 className="font-semibold text-[#1B2838]">Procedure Steps</h3>
+                      <ol className="mt-1 list-decimal space-y-1 pl-4 text-[#4E6073]">
                         {experiment.procedureSteps.map((step, i) => (
                           <li key={i}>{step}</li>
                         ))}
@@ -425,7 +425,7 @@ function PlayerWorkspace() {
                           }}
                           placeholder="Record an observation from the simulation..."
                           aria-label="New observation note"
-                          className="h-9 flex-1 rounded-lg border border-slate-300 px-3 text-xs"
+                          className="h-9 flex-1 rounded-lg border border-[#CDDBD2] px-3 text-xs"
                         />
                         <Button
                           size="sm"
@@ -439,11 +439,11 @@ function PlayerWorkspace() {
                     )}
 
                     <div className="space-y-1.5">
-                      <h3 className="font-semibold text-slate-800 uppercase">
+                      <h3 className="font-semibold text-[#27384B] uppercase">
                         Observation Log ({observations.length})
                       </h3>
                       {observations.length === 0 ? (
-                        <p className="rounded-lg border border-dashed border-slate-200 p-4 text-center text-slate-500">
+                        <p className="rounded-lg border border-dashed border-[#E1EAE4] p-4 text-center text-[#6E7F91]">
                           Click &ldquo;Capture Measurement&rdquo; in the simulation or add notes
                           above.
                         </p>
@@ -452,13 +452,13 @@ function PlayerWorkspace() {
                           {observations.map((obs, idx) => (
                             <li
                               key={idx}
-                              className="flex items-start justify-between gap-2 rounded-lg bg-slate-50 p-2.5"
+                              className="flex items-start justify-between gap-2 rounded-lg bg-[#F8FBF9] p-2.5"
                             >
                               <span>
-                                <span className="font-mono text-slate-400">
+                                <span className="font-mono text-[#7D8E9E]">
                                   [{obs.timestamp}]
                                 </span>{' '}
-                                <span className="text-slate-800">{obs.note}</span>
+                                <span className="text-[#27384B]">{obs.note}</span>
                               </span>
                               {!isLocked && (
                                 <button
@@ -467,7 +467,7 @@ function PlayerWorkspace() {
                                   onClick={() =>
                                     setObservations((prev) => prev.filter((_, i) => i !== idx))
                                   }
-                                  className="text-slate-400 hover:text-rose-600"
+                                  className="text-[#7D8E9E] hover:text-rose-600"
                                 >
                                   <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 </button>
@@ -480,29 +480,29 @@ function PlayerWorkspace() {
 
                     {measurements.length > 0 && (
                       <div className="space-y-1.5">
-                        <h3 className="flex items-center gap-1.5 font-semibold text-slate-800 uppercase">
+                        <h3 className="flex items-center gap-1.5 font-semibold text-[#27384B] uppercase">
                           <ClipboardList className="h-3.5 w-3.5" aria-hidden="true" />
                           Captured Trials ({measurements.length})
                         </h3>
-                        <div className="max-h-40 overflow-y-auto rounded-lg border border-slate-200">
+                        <div className="max-h-40 overflow-y-auto rounded-lg border border-[#E1EAE4]">
                           <table className="w-full text-left text-[11px]">
-                            <thead className="bg-slate-50 text-slate-600">
+                            <thead className="bg-[#F8FBF9] text-[#4E6073]">
                               <tr>
                                 <th className="px-2.5 py-1.5">Trial</th>
                                 <th className="px-2.5 py-1.5">Inputs</th>
                                 <th className="px-2.5 py-1.5">Outputs</th>
                               </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-[#EDF3EF]">
                               {measurements.map((m) => (
                                 <tr key={m.trialIndex}>
                                   <td className="px-2.5 py-1.5 font-medium">#{m.trialIndex}</td>
-                                  <td className="px-2.5 py-1.5 text-slate-600">
+                                  <td className="px-2.5 py-1.5 text-[#4E6073]">
                                     {Object.entries(m.inputs)
                                       .map(([k, v]) => `${k}=${String(v)}`)
                                       .join(', ')}
                                   </td>
-                                  <td className="px-2.5 py-1.5 text-slate-800">
+                                  <td className="px-2.5 py-1.5 text-[#27384B]">
                                     {Object.entries(m.outputs)
                                       .map(([k, v]) => `${k}=${String(v)}`)
                                       .join(', ')}
@@ -521,12 +521,12 @@ function PlayerWorkspace() {
                   <div className="space-y-4">
                     {answers.length > 0 && (
                       <div className="space-y-3">
-                        <h3 className="font-semibold text-slate-800 uppercase">
+                        <h3 className="font-semibold text-[#27384B] uppercase">
                           Analysis Questions
                         </h3>
                         {answers.map((item, idx) => (
                           <div key={idx} className="space-y-1">
-                            <label className="block font-medium text-slate-800">
+                            <label className="block font-medium text-[#27384B]">
                               {idx + 1}. {item.question}
                             </label>
                             <textarea
@@ -540,7 +540,7 @@ function PlayerWorkspace() {
                                 );
                               }}
                               placeholder="Type your answer..."
-                              className="w-full rounded-lg border border-slate-300 p-2 text-xs text-slate-900 disabled:bg-slate-50"
+                              className="w-full rounded-lg border border-[#CDDBD2] p-2 text-xs text-[#1B2838] disabled:bg-[#F8FBF9]"
                             />
                           </div>
                         ))}
@@ -548,7 +548,7 @@ function PlayerWorkspace() {
                     )}
 
                     <div className="space-y-1">
-                      <label htmlFor="lab-conclusion" className="block font-semibold text-slate-800 uppercase">
+                      <label htmlFor="lab-conclusion" className="block font-semibold text-[#27384B] uppercase">
                         Conclusion (min 10 characters)
                       </label>
                       <textarea
@@ -558,13 +558,13 @@ function PlayerWorkspace() {
                         value={conclusion}
                         onChange={(e) => setConclusion(e.target.value)}
                         placeholder="Summarize what you observed and how your data supports or refutes the theory..."
-                        className="w-full rounded-lg border border-slate-300 p-2.5 text-xs text-slate-900 disabled:bg-slate-50"
+                        className="w-full rounded-lg border border-[#CDDBD2] p-2.5 text-xs text-[#1B2838] disabled:bg-[#F8FBF9]"
                       />
                     </div>
 
                     {!isLocked && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                        <span className="text-[11px] text-slate-500">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EDF3EF] pt-3">
+                        <span className="text-[11px] text-[#6E7F91]">
                           {observations.length} observation(s) recorded
                         </span>
                         <Button

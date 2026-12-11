@@ -77,7 +77,7 @@ export default function TeacherExperimentsCataloguePage() {
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -89,7 +89,7 @@ export default function TeacherExperimentsCataloguePage() {
               }}
               placeholder="Search title or keyword..."
               aria-label="Search experiments"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -100,7 +100,7 @@ export default function TeacherExperimentsCataloguePage() {
               setSubject(e.target.value as LabSubject | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Subjects</option>
             <option value="physics">Physics</option>
@@ -115,7 +115,7 @@ export default function TeacherExperimentsCataloguePage() {
               setGradeLevel(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Grades</option>
             <option value="Grade 9">Grade 9</option>
@@ -133,7 +133,7 @@ export default function TeacherExperimentsCataloguePage() {
             }}
             placeholder="Filter by topic (e.g. Enzymology)"
             aria-label="Filter by topic"
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           />
 
           <select
@@ -143,7 +143,7 @@ export default function TeacherExperimentsCataloguePage() {
               setDifficulty(e.target.value as ExperimentDifficulty | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Difficulties</option>
             <option value="beginner">Beginner</option>
@@ -170,7 +170,7 @@ export default function TeacherExperimentsCataloguePage() {
                 <CardHeader>
                   <div className="min-w-0">
                     <CardTitle className="truncate">{exp.title}</CardTitle>
-                    <p className="mt-0.5 text-xs capitalize text-slate-500">
+                    <p className="mt-0.5 text-xs capitalize text-[#6E7F91]">
                       {exp.subject} &middot; {exp.topic || 'General'}
                     </p>
                   </div>
@@ -178,8 +178,8 @@ export default function TeacherExperimentsCataloguePage() {
                 </CardHeader>
 
                 <CardContent className="space-y-2.5 text-xs">
-                  <p className="text-slate-600">{exp.summary}</p>
-                  <div className="flex flex-wrap items-center gap-2 text-slate-500">
+                  <p className="text-[#4E6073]">{exp.summary}</p>
+                  <div className="flex flex-wrap items-center gap-2 text-[#6E7F91]">
                     <span className="inline-flex items-center gap-1">
                       <Clock className="h-3.5 w-3.5" aria-hidden="true" />
                       {exp.estimatedDurationMinutes} mins
@@ -212,7 +212,7 @@ export default function TeacherExperimentsCataloguePage() {
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white">
+          <div className="rounded-xl border border-[#E1EAE4] bg-white">
             <Pagination meta={meta} onPageChange={setPage} />
           </div>
         </div>
@@ -230,16 +230,16 @@ export default function TeacherExperimentsCataloguePage() {
         maxWidthClass="max-w-2xl"
       >
         {selectedExp && (
-          <div className="space-y-4 text-xs leading-relaxed text-slate-700">
-            <p className="text-sm text-slate-800">{selectedExp.description}</p>
+          <div className="space-y-4 text-xs leading-relaxed text-[#3B4D61]">
+            <p className="text-sm text-[#27384B]">{selectedExp.description}</p>
 
-            <div className="rounded-lg bg-slate-50 p-3">
-              <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold text-slate-900">
+            <div className="rounded-lg bg-[#F8FBF9] p-3">
+              <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold text-[#1B2838]">
                 <CheckSquare className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 Learning Objectives
               </h3>
               {selectedExp.learningObjectives.length === 0 ? (
-                <p className="text-slate-500">No objectives listed.</p>
+                <p className="text-[#6E7F91]">No objectives listed.</p>
               ) : (
                 <ul className="list-disc space-y-1 pl-5">
                   {selectedExp.learningObjectives.map((obj, idx) => (
@@ -266,12 +266,12 @@ export default function TeacherExperimentsCataloguePage() {
             </div>
 
             <div>
-              <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold text-slate-900">
-                <FlaskConical className="h-4 w-4 text-indigo-600" aria-hidden="true" />
+              <h3 className="mb-1.5 flex items-center gap-1.5 font-semibold text-[#1B2838]">
+                <FlaskConical className="h-4 w-4 text-[#555288]" aria-hidden="true" />
                 Procedure Instructions
               </h3>
               {selectedExp.procedureSteps.length === 0 ? (
-                <p className="text-slate-500">No step-by-step procedure listed.</p>
+                <p className="text-[#6E7F91]">No step-by-step procedure listed.</p>
               ) : (
                 <ol className="list-decimal space-y-1 pl-5">
                   {selectedExp.procedureSteps.map((step, idx) => (
@@ -281,7 +281,7 @@ export default function TeacherExperimentsCataloguePage() {
               )}
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
               <Button variant="outline" size="sm" onClick={() => setSelectedExp(null)}>
                 Close
               </Button>

@@ -99,19 +99,19 @@ export default function ProfilePage() {
             <CardContent>
               <form onSubmit={(e) => void handleSaveProfile(e)} className="space-y-4">
                 {profileMessage && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                  <div className="rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] px-3.5 py-2 text-xs text-[#1F644A]">
                     {profileMessage}
                   </div>
                 )}
                 {profileError && (
-                  <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                  <div className="rounded-xl border border-[#F4CFD5] bg-[#FDF0F2] px-3.5 py-2 text-xs text-[#9C3244]">
                     {profileError}
                   </div>
                 )}
 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1">
-                    <label htmlFor="firstName" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="firstName" className="block text-xs font-semibold text-[#1B2838]">
                       First Name
                     </label>
                     <input
@@ -120,11 +120,11 @@ export default function ProfilePage() {
                       required
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                      className="vsl-input h-9 w-full px-3 text-sm"
                     />
                   </div>
                   <div className="space-y-1">
-                    <label htmlFor="lastName" className="block text-xs font-medium text-slate-700">
+                    <label htmlFor="lastName" className="block text-xs font-semibold text-[#1B2838]">
                       Last Name
                     </label>
                     <input
@@ -133,13 +133,13 @@ export default function ProfilePage() {
                       required
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                      className="vsl-input h-9 w-full px-3 text-sm"
                     />
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="gradeOrSubject" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="gradeOrSubject" className="block text-xs font-semibold text-[#1B2838]">
                     Grade / Department
                   </label>
                   <input
@@ -148,12 +148,12 @@ export default function ProfilePage() {
                     value={gradeOrSubject}
                     onChange={(e) => setGradeOrSubject(e.target.value)}
                     placeholder="e.g. Grade 10 or Physics"
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                    className="vsl-input h-9 w-full px-3 text-sm"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="bio" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="bio" className="block text-xs font-semibold text-[#1B2838]">
                     Bio
                   </label>
                   <textarea
@@ -161,7 +161,7 @@ export default function ProfilePage() {
                     rows={3}
                     value={bio}
                     onChange={(e) => setBio(e.target.value)}
-                    className="w-full rounded-lg border border-slate-300 p-3 text-sm text-slate-900"
+                    className="vsl-input w-full p-3 text-sm"
                   />
                 </div>
 
@@ -176,7 +176,7 @@ export default function ProfilePage() {
             <CardHeader>
               <div>
                 <CardTitle>Change Password</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Updating your password revokes existing sessions across devices.
                 </p>
               </div>
@@ -184,18 +184,18 @@ export default function ProfilePage() {
             <CardContent>
               <form onSubmit={(e) => void handleChangePassword(e)} className="space-y-4">
                 {passwordMessage && (
-                  <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-xs text-emerald-800">
+                  <div className="rounded-xl border border-[#CAE2D5] bg-[#EAF5F0] px-3.5 py-2 text-xs text-[#1F644A]">
                     {passwordMessage}
                   </div>
                 )}
                 {passwordError && (
-                  <div className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-800">
+                  <div className="rounded-xl border border-[#F4CFD5] bg-[#FDF0F2] px-3.5 py-2 text-xs text-[#9C3244]">
                     {passwordError}
                   </div>
                 )}
 
                 <div className="space-y-1">
-                  <label htmlFor="currentPassword" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="currentPassword" className="block text-xs font-semibold text-[#1B2838]">
                     Current Password
                   </label>
                   <input
@@ -204,12 +204,12 @@ export default function ProfilePage() {
                     required
                     value={currentPassword}
                     onChange={(e) => setCurrentPassword(e.target.value)}
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                    className="vsl-input h-9 w-full px-3 text-sm"
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label htmlFor="newPassword" className="block text-xs font-medium text-slate-700">
+                  <label htmlFor="newPassword" className="block text-xs font-semibold text-[#1B2838]">
                     New Password
                   </label>
                   <input
@@ -219,7 +219,7 @@ export default function ProfilePage() {
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Min 8 chars, upper, lower, number"
-                    className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                    className="vsl-input h-9 w-full px-3 text-sm"
                   />
                 </div>
 

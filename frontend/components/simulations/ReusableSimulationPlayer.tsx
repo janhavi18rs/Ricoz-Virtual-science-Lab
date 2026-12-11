@@ -161,7 +161,7 @@ export function ReusableSimulationPlayer({
   return (
     <div className="space-y-5">
       {/* Top Transport Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#DCE8E1] bg-[#F4F8F6] px-4 py-3">
         <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
@@ -216,7 +216,7 @@ export function ReusableSimulationPlayer({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="rounded-md bg-white px-2.5 py-1 text-xs font-mono text-slate-700 border border-slate-200">
+          <span className="rounded-xl border border-[#D8E5DD] bg-white px-3 py-1 font-mono text-xs font-semibold text-[#1B2838]">
             t = {simState.timeS.toFixed(1)}s
           </span>
           <Button
@@ -233,7 +233,7 @@ export function ReusableSimulationPlayer({
       </div>
 
       {isFallback && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+        <div className="rounded-xl border border-[#F3D9C3] bg-[#FDF2EA] px-3.5 py-2 text-xs text-[#965222]">
           Using adaptive generic simulation runner for configuration key{' '}
           <code className="font-mono">{experiment.simulationKey}</code>.
         </div>
@@ -251,12 +251,12 @@ export function ReusableSimulationPlayer({
         {config.outputs.map((out) => (
           <div
             key={out.key}
-            className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5"
+            className="rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] px-3.5 py-3"
           >
-            <p className="text-[11px] font-medium uppercase tracking-wide text-slate-500">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-[#6E7F91]">
               {out.label}
             </p>
-            <p className="mt-0.5 text-base font-bold font-mono text-slate-900">
+            <p className="mt-0.5 text-base font-bold font-mono text-[#1B2838]">
               {formatOutputValue(simState.outputs[out.key], out.precision, out.unit)}
             </p>
           </div>
@@ -265,8 +265,8 @@ export function ReusableSimulationPlayer({
 
       {/* Action Buttons (e.g., Titration burette dispenses) */}
       {actionButtons.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-white p-3">
-          <span className="mr-2 text-xs font-semibold text-slate-600">Lab Actions:</span>
+        <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[#E1EAE4] bg-white p-3.5">
+          <span className="mr-2 text-xs font-semibold text-[#4E6073]">Lab Actions:</span>
           {actionButtons.map((btn) => (
             <Button
               key={btn.key}
@@ -284,7 +284,7 @@ export function ReusableSimulationPlayer({
 
       {/* Parameter Controls (Sliders, Selectors, Toggles) */}
       {regularControls.length > 0 && (
-        <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200 bg-white p-4 sm:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#E1EAE4] bg-white p-4 sm:grid-cols-2">
           {regularControls.map((ctrl) => {
             const val = simState.params[ctrl.key] ?? ctrl.defaultValue;
 
@@ -292,9 +292,9 @@ export function ReusableSimulationPlayer({
               const numVal = Number(val ?? ctrl.min ?? 0);
               return (
                 <div key={ctrl.key} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-medium text-slate-700">
+                  <div className="flex items-center justify-between text-xs font-medium text-[#1B2838]">
                     <label htmlFor={`sim-ctrl-${ctrl.key}`}>{ctrl.label}</label>
-                    <span className="font-mono text-sky-700">
+                    <span className="rounded-md bg-[#EAF5F0] px-1.5 py-0.5 font-mono font-semibold text-[#1F644A]">
                       {numVal}
                       {ctrl.unit ? ` ${ctrl.unit}` : ''}
                     </span>
@@ -308,7 +308,7 @@ export function ReusableSimulationPlayer({
                     value={numVal}
                     disabled={disabled}
                     onChange={(e) => handleParamChange(ctrl.key, Number(e.target.value))}
-                    className="h-2 w-full cursor-pointer accent-sky-600"
+                    className="h-2 w-full cursor-pointer accent-[#2E8B68]"
                   />
                 </div>
               );
@@ -319,7 +319,7 @@ export function ReusableSimulationPlayer({
                 <div key={ctrl.key} className="space-y-1.5">
                   <label
                     htmlFor={`sim-ctrl-${ctrl.key}`}
-                    className="block text-xs font-medium text-slate-700"
+                    className="block text-xs font-medium text-[#1B2838]"
                   >
                     {ctrl.label}
                   </label>
@@ -332,7 +332,7 @@ export function ReusableSimulationPlayer({
                       const match = ctrl.options?.find((opt) => String(opt.value) === raw);
                       handleParamChange(ctrl.key, match ? match.value : raw);
                     }}
-                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-800 focus:border-sky-500 focus:outline-none"
+                    className="vsl-input w-full px-3 py-1.5 text-sm"
                   >
                     {(ctrl.options ?? []).map((opt) => (
                       <option key={String(opt.value)} value={String(opt.value)}>
@@ -349,9 +349,9 @@ export function ReusableSimulationPlayer({
               return (
                 <div
                   key={ctrl.key}
-                  className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2"
+                  className="flex items-center justify-between rounded-xl border border-[#E1EAE4] bg-[#F8FBF9] px-3 py-2"
                 >
-                  <span className="text-xs font-medium text-slate-700">{ctrl.label}</span>
+                  <span className="text-xs font-medium text-[#1B2838]">{ctrl.label}</span>
                   <button
                     type="button"
                     role="switch"
@@ -360,8 +360,8 @@ export function ReusableSimulationPlayer({
                     onClick={() => handleParamChange(ctrl.key, !checked)}
                     className={`rounded-full px-3 py-1 text-xs font-semibold transition-colors ${
                       checked
-                        ? 'bg-sky-600 text-white'
-                        : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+                        ? 'bg-[#2E8B68] text-white'
+                        : 'bg-[#E3EBE6] text-[#4E6073] hover:bg-[#D5E1DA]'
                     }`}
                   >
                     {checked ? 'ON' : 'OFF'}

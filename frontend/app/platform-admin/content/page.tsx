@@ -160,7 +160,7 @@ export default function PlatformContentReviewPage() {
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -172,7 +172,7 @@ export default function PlatformContentReviewPage() {
               }}
               placeholder="Search experiments..."
               aria-label="Search experiment content"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -183,7 +183,7 @@ export default function PlatformContentReviewPage() {
               setSubjectFilter(e.target.value as LabSubject | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Subjects</option>
             <option value="physics">Physics</option>
@@ -198,7 +198,7 @@ export default function PlatformContentReviewPage() {
               setReviewFilter(e.target.value as ExperimentReviewStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Review States</option>
             <option value="pending_review">Pending Review</option>
@@ -225,7 +225,7 @@ export default function PlatformContentReviewPage() {
                 <CardHeader>
                   <div className="min-w-0">
                     <CardTitle className="truncate">{exp.title}</CardTitle>
-                    <p className="mt-0.5 text-xs capitalize text-slate-500">
+                    <p className="mt-0.5 text-xs capitalize text-[#6E7F91]">
                       {exp.subject} &middot; Catalog Status: {exp.status}
                     </p>
                   </div>
@@ -236,19 +236,19 @@ export default function PlatformContentReviewPage() {
                 </CardHeader>
 
                 <CardContent className="space-y-2.5 text-xs">
-                  <p className="text-slate-700">{exp.summary}</p>
-                  <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-50 p-2.5">
+                  <p className="text-[#3B4D61]">{exp.summary}</p>
+                  <div className="grid grid-cols-2 gap-2 rounded-lg bg-[#F8FBF9] p-2.5">
                     <div>
-                      <span className="font-semibold text-slate-800">Learning Objectives:</span>{' '}
+                      <span className="font-semibold text-[#27384B]">Learning Objectives:</span>{' '}
                       {exp.learningObjectives.length}
                     </div>
                     <div>
-                      <span className="font-semibold text-slate-800">Safety Rules:</span>{' '}
+                      <span className="font-semibold text-[#27384B]">Safety Rules:</span>{' '}
                       {exp.safetyInstructions.length}
                     </div>
                   </div>
                   {exp.reviewNotes && (
-                    <p className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-slate-600">
+                    <p className="rounded-lg border border-[#E1EAE4] bg-[#F8FBF9] px-2.5 py-1.5 text-[#4E6073]">
                       <span className="font-medium">Review Note:</span> {exp.reviewNotes}
                     </p>
                   )}
@@ -263,7 +263,7 @@ export default function PlatformContentReviewPage() {
             ))}
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white">
+          <div className="rounded-xl border border-[#E1EAE4] bg-white">
             <Pagination meta={meta} onPageChange={setPage} />
           </div>
         </div>
@@ -283,19 +283,19 @@ export default function PlatformContentReviewPage() {
           )}
 
           <div className="space-y-1">
-            <label htmlFor="c-summary" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="c-summary" className="block text-xs font-medium text-[#3B4D61]">
               Summary
             </label>
             <input
               id="c-summary"
               value={summary}
               onChange={(e) => setSummary(e.target.value)}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="c-desc" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="c-desc" className="block text-xs font-medium text-[#3B4D61]">
               Experiment Description
             </label>
             <textarea
@@ -303,13 +303,13 @@ export default function PlatformContentReviewPage() {
               rows={3}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 p-3 text-sm"
+              className="w-full rounded-lg border border-[#CDDBD2] p-3 text-sm"
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="c-obj" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="c-obj" className="block text-xs font-medium text-[#3B4D61]">
                 Learning Objectives (one per line)
               </label>
               <textarea
@@ -317,12 +317,12 @@ export default function PlatformContentReviewPage() {
                 rows={4}
                 value={objectivesText}
                 onChange={(e) => setObjectivesText(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 p-3 text-xs"
+                className="w-full rounded-lg border border-[#CDDBD2] p-3 text-xs"
               />
             </div>
 
             <div className="space-y-1">
-              <label htmlFor="c-safety" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="c-safety" className="block text-xs font-medium text-[#3B4D61]">
                 Safety Instructions (one per line)
               </label>
               <textarea
@@ -330,13 +330,13 @@ export default function PlatformContentReviewPage() {
                 rows={4}
                 value={safetyText}
                 onChange={(e) => setSafetyText(e.target.value)}
-                className="w-full rounded-lg border border-slate-300 p-3 text-xs"
+                className="w-full rounded-lg border border-[#CDDBD2] p-3 text-xs"
               />
             </div>
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="c-notes" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="c-notes" className="block text-xs font-medium text-[#3B4D61]">
               Reviewer Notes
             </label>
             <input
@@ -344,50 +344,50 @@ export default function PlatformContentReviewPage() {
               value={reviewNotes}
               onChange={(e) => setReviewNotes(e.target.value)}
               placeholder="Document accuracy or safety feedback..."
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
-          <div className="space-y-2 rounded-lg border border-slate-200 bg-slate-50 p-3">
-            <p className="text-xs font-semibold text-slate-800">
+          <div className="space-y-2 rounded-lg border border-[#E1EAE4] bg-[#F8FBF9] p-3">
+            <p className="text-xs font-semibold text-[#27384B]">
               Subject-Matter Review Checklist (Required before Publishing)
             </p>
-            <label className="flex items-center gap-2 text-xs text-slate-700">
+            <label className="flex items-center gap-2 text-xs text-[#3B4D61]">
               <input
                 type="checkbox"
                 checked={reviewChecklist.formulasVerified}
                 onChange={(e) =>
                   setReviewChecklist((c) => ({ ...c, formulasVerified: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-slate-300 accent-sky-600"
+                className="h-4 w-4 rounded border-[#CDDBD2] accent-[#2E8B68]"
               />
               Scientific equations, constants, and units verified against curriculum standards
             </label>
-            <label className="flex items-center gap-2 text-xs text-slate-700">
+            <label className="flex items-center gap-2 text-xs text-[#3B4D61]">
               <input
                 type="checkbox"
                 checked={reviewChecklist.safetyVerified}
                 onChange={(e) =>
                   setReviewChecklist((c) => ({ ...c, safetyVerified: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-slate-300 accent-sky-600"
+                className="h-4 w-4 rounded border-[#CDDBD2] accent-[#2E8B68]"
               />
               Laboratory safety precautions and prerequisite guidance reviewed
             </label>
-            <label className="flex items-center gap-2 text-xs text-slate-700">
+            <label className="flex items-center gap-2 text-xs text-[#3B4D61]">
               <input
                 type="checkbox"
                 checked={reviewChecklist.objectivesAligned}
                 onChange={(e) =>
                   setReviewChecklist((c) => ({ ...c, objectivesAligned: e.target.checked }))
                 }
-                className="h-4 w-4 rounded border-slate-300 accent-sky-600"
+                className="h-4 w-4 rounded border-[#CDDBD2] accent-[#2E8B68]"
               />
               Learning objectives and assessment questions aligned with simulation outputs
             </label>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex flex-wrap justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button
               size="sm"
               variant="outline"

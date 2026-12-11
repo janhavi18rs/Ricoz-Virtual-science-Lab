@@ -62,24 +62,24 @@ export function Modal({
         }
       }}
       className={cn(
-        'm-auto w-[calc(100%-2rem)] rounded-xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl',
-        'backdrop:bg-slate-950/45 backdrop:backdrop-blur-[1px]',
+        'm-auto w-[calc(100%-2rem)] rounded-2xl border border-[#E1EAE4] bg-white p-0 text-[#1B2838] shadow-[0_18px_45px_-12px_rgba(22,42,35,0.2)]',
+        'backdrop:bg-[#1B2838]/35 backdrop:backdrop-blur-[2px]',
         maxWidthClass
       )}
     >
       <div className="flex max-h-[85dvh] flex-col">
-        <header className="flex items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
+        <header className="flex items-start justify-between gap-3 border-b border-[#EDF3EF] bg-[#F8FBF9] px-5 py-4">
           <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold text-slate-900">
+            <h2 id={titleId} className="text-base font-semibold text-[#1B2838]">
               {title}
             </h2>
-            {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+            {subtitle && <p className="mt-0.5 text-xs text-[#6E7F91]">{subtitle}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-sky-600"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[#6E7F91] hover:bg-[#EAF5F0] hover:text-[#1F644A] focus-visible:outline-2 focus-visible:outline-[#2E8B68]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>

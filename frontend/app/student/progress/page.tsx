@@ -173,15 +173,15 @@ export default function StudentProgressPage() {
               <section aria-label="Student progress overview" className="grid gap-3 sm:grid-cols-4">
                 <Card>
                   <CardHeader className="mb-1">
-                    <CardTitle className="text-xs font-medium text-slate-500">
+                    <CardTitle className="text-xs font-medium text-[#6E7F91]">
                       Completion Rate
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-slate-900">
+                    <p className="text-2xl font-bold text-[#1B2838]">
                       {reports.overview.completionRate}%
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[#6E7F91]">
                       {reports.overview.completedRuns} of {reports.overview.totalRuns} lab runs
                     </p>
                   </CardContent>
@@ -189,15 +189,15 @@ export default function StudentProgressPage() {
 
                 <Card>
                   <CardHeader className="mb-1">
-                    <CardTitle className="text-xs font-medium text-slate-500">
+                    <CardTitle className="text-xs font-medium text-[#6E7F91]">
                       Average Score
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="text-2xl font-bold text-sky-700">
+                    <p className="text-2xl font-bold text-[#247154]">
                       {reports.overview.avgScore !== null ? `${reports.overview.avgScore}%` : '—'}
                     </p>
-                    <p className="text-[11px] text-slate-500">
+                    <p className="text-[11px] text-[#6E7F91]">
                       {reports.overview.highestScore !== null
                         ? `Best: ${reports.overview.highestScore}%`
                         : 'Awaiting grades'}
@@ -207,7 +207,7 @@ export default function StudentProgressPage() {
 
                 <Card>
                   <CardHeader className="mb-1">
-                    <CardTitle className="text-xs font-medium text-slate-500">
+                    <CardTitle className="text-xs font-medium text-[#6E7F91]">
                       Reviewed Reports
                     </CardTitle>
                   </CardHeader>
@@ -215,22 +215,22 @@ export default function StudentProgressPage() {
                     <p className="text-2xl font-bold text-emerald-700">
                       {reports.overview.reviewedRuns}
                     </p>
-                    <p className="text-[11px] text-slate-500">With educator evaluation</p>
+                    <p className="text-[11px] text-[#6E7F91]">With educator evaluation</p>
                   </CardContent>
                 </Card>
 
                 <Card>
                   <CardHeader className="mb-1">
-                    <CardTitle className="text-xs font-medium text-slate-500">
+                    <CardTitle className="text-xs font-medium text-[#6E7F91]">
                       Total Lab Time
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <p className="flex items-center gap-1.5 text-2xl font-bold text-slate-900">
-                      <Clock className="h-5 w-5 text-slate-400" aria-hidden="true" />
+                    <p className="flex items-center gap-1.5 text-2xl font-bold text-[#1B2838]">
+                      <Clock className="h-5 w-5 text-[#7D8E9E]" aria-hidden="true" />
                       {reports.overview.totalDurationMinutes}m
                     </p>
-                    <p className="text-[11px] text-slate-500">Active virtual lab duration</p>
+                    <p className="text-[11px] text-[#6E7F91]">Active virtual lab duration</p>
                   </CardContent>
                 </Card>
               </section>
@@ -239,7 +239,7 @@ export default function StudentProgressPage() {
                 <Card>
                   <CardHeader>
                     <div className="flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-sky-600" aria-hidden="true" />
+                      <TrendingUp className="h-4 w-4 text-[#2E8B68]" aria-hidden="true" />
                       <CardTitle>Assessment Score Trend</CardTitle>
                     </div>
                   </CardHeader>
@@ -268,26 +268,26 @@ export default function StudentProgressPage() {
             <CardHeader>
               <div>
                 <CardTitle>Pending Assignments ({pendingAssignments.length})</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Assignments waiting to be started or submitted
                 </p>
               </div>
             </CardHeader>
             <CardContent>
               {pendingAssignments.length === 0 ? (
-                <p className="rounded-lg bg-slate-50 p-4 text-xs text-slate-500">
+                <p className="rounded-lg bg-[#F8FBF9] p-4 text-xs text-[#6E7F91]">
                   You have no pending assignments! Explore more labs in the Experiment Catalogue.
                 </p>
               ) : (
-                <ul className="divide-y divide-slate-100">
+                <ul className="divide-y divide-[#EDF3EF]">
                   {pendingAssignments.map((item) => (
                     <li
                       key={item.assignmentId}
                       className="flex flex-wrap items-center justify-between gap-3 py-3 text-xs"
                     >
                       <div>
-                        <p className="font-semibold text-slate-900">{item.title}</p>
-                        <p className="text-slate-500">
+                        <p className="font-semibold text-[#1B2838]">{item.title}</p>
+                        <p className="text-[#6E7F91]">
                           {item.classInfo?.name ?? 'Class'} &middot;{' '}
                           {item.experiment?.title ?? 'Experiment'}
                           {item.dueDate
@@ -303,7 +303,7 @@ export default function StudentProgressPage() {
                         {item.experiment?._id && (
                           <Link
                             href={`/student/player/${item.experiment._id}?assignmentId=${item.assignmentId}`}
-                            className="inline-flex h-7 items-center gap-1 rounded-lg bg-sky-600 px-2.5 text-xs font-medium text-white hover:bg-sky-700"
+                            className="inline-flex h-7 items-center gap-1 rounded-lg bg-[#2E8B68] px-2.5 text-xs font-medium text-white hover:bg-[#247154]"
                           >
                             <PlayCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             {item.progressState === 'in_progress' ? 'Continue' : 'Start'}
@@ -322,7 +322,7 @@ export default function StudentProgressPage() {
             <CardHeader className="flex-wrap gap-3">
               <div>
                 <CardTitle>Experiment History, Observations &amp; Feedback</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Inspect your submitted observations, assessment scores, and educator comments
                 </p>
               </div>
@@ -333,7 +333,7 @@ export default function StudentProgressPage() {
                   setStatus(e.target.value as SubmissionStatus | '');
                   setPage(1);
                 }}
-                className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-xs"
+                className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-xs"
               >
                 <option value="">All Statuses</option>
                 <option value="in_progress">In Progress</option>
@@ -352,10 +352,10 @@ export default function StudentProgressPage() {
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-b-xl border-t border-slate-200">
+                <div className="overflow-hidden rounded-b-xl border-t border-[#E1EAE4]">
                   <div tabIndex={0} role="region" aria-label="Previous submissions table" className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
-                      <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+                      <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                         <tr>
                           <th className="px-4 py-3">Experiment</th>
                           <th className="px-4 py-3">Observations</th>
@@ -365,19 +365,19 @@ export default function StudentProgressPage() {
                           <th className="px-4 py-3 text-right">Report</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-slate-100">
+                      <tbody className="divide-y divide-[#EDF3EF]">
                         {submissions.map((sub) => (
-                          <tr key={sub._id} className="hover:bg-slate-50/70">
+                          <tr key={sub._id} className="hover:bg-[#F4F8F6]/70">
                             <td className="px-4 py-3">
-                              <p className="font-medium text-slate-900">
+                              <p className="font-medium text-[#1B2838]">
                                 {sub.experimentId?.title ?? 'Experiment'}
                               </p>
-                              <p className="text-xs capitalize text-slate-500">
+                              <p className="text-xs capitalize text-[#6E7F91]">
                                 {sub.subject} &middot;{' '}
                                 {sub.assignmentId?.title ?? 'Self-Guided Exploration'}
                               </p>
                             </td>
-                            <td className="px-4 py-3 text-xs text-slate-600">
+                            <td className="px-4 py-3 text-xs text-[#4E6073]">
                               {sub.observations.length} notes &middot; {sub.measurements.length} trials
                             </td>
                             <td className="px-4 py-3">
@@ -386,12 +386,12 @@ export default function StudentProgressPage() {
                                 label={sub.status.replace('_', ' ')}
                               />
                             </td>
-                            <td className="px-4 py-3 text-xs font-semibold text-slate-900">
+                            <td className="px-4 py-3 text-xs font-semibold text-[#1B2838]">
                               {sub.score !== null && sub.score !== undefined
                                 ? `${sub.score}%`
                                 : '—'}
                             </td>
-                            <td className="max-w-xs truncate px-4 py-3 text-xs text-slate-600">
+                            <td className="max-w-xs truncate px-4 py-3 text-xs text-[#4E6073]">
                               {sub.teacherFeedback || 'Awaiting teacher feedback'}
                             </td>
                             <td className="px-4 py-3 text-right">
@@ -455,16 +455,16 @@ export default function StudentProgressPage() {
             )}
 
             <div>
-              <h3 className="mb-1.5 font-semibold text-slate-800 uppercase">
+              <h3 className="mb-1.5 font-semibold text-[#27384B] uppercase">
                 Recorded Observations ({reviewSubmission.observations.length})
               </h3>
               {reviewSubmission.observations.length === 0 ? (
-                <p className="text-slate-500">No observations recorded.</p>
+                <p className="text-[#6E7F91]">No observations recorded.</p>
               ) : (
-                <ul className="space-y-1 rounded-lg bg-slate-50 p-3">
+                <ul className="space-y-1 rounded-lg bg-[#F8FBF9] p-3">
                   {reviewSubmission.observations.map((o, i) => (
                     <li key={i}>
-                      <span className="font-mono text-slate-400">[{o.timestamp}]</span> {o.note}
+                      <span className="font-mono text-[#7D8E9E]">[{o.timestamp}]</span> {o.note}
                     </li>
                   ))}
                 </ul>
@@ -473,12 +473,12 @@ export default function StudentProgressPage() {
 
             {reviewSubmission.answers.length > 0 && (
               <div>
-                <h3 className="mb-1.5 font-semibold text-slate-800 uppercase">Your Answers</h3>
+                <h3 className="mb-1.5 font-semibold text-[#27384B] uppercase">Your Answers</h3>
                 <div className="space-y-2">
                   {reviewSubmission.answers.map((a, i) => (
-                    <div key={i} className="rounded-lg border border-slate-200 p-2.5">
-                      <p className="font-medium text-slate-900">{a.question}</p>
-                      <p className="mt-1 text-slate-700">{a.answer || '—'}</p>
+                    <div key={i} className="rounded-lg border border-[#E1EAE4] p-2.5">
+                      <p className="font-medium text-[#1B2838]">{a.question}</p>
+                      <p className="mt-1 text-[#3B4D61]">{a.answer || '—'}</p>
                     </div>
                   ))}
                 </div>
@@ -486,8 +486,8 @@ export default function StudentProgressPage() {
             )}
 
             <div>
-              <h3 className="mb-1 font-semibold text-slate-800 uppercase">Conclusion</h3>
-              <p className="rounded-lg bg-slate-50 p-3 text-slate-700">
+              <h3 className="mb-1 font-semibold text-[#27384B] uppercase">Conclusion</h3>
+              <p className="rounded-lg bg-[#F8FBF9] p-3 text-[#3B4D61]">
                 {reviewSubmission.conclusion || 'No conclusion entered.'}
               </p>
             </div>

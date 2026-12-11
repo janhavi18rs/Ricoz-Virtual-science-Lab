@@ -131,7 +131,7 @@ export default function TeacherSubmissionsPage() {
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -143,7 +143,7 @@ export default function TeacherSubmissionsPage() {
               }}
               placeholder="Search student name or email..."
               aria-label="Search submissions"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -154,7 +154,7 @@ export default function TeacherSubmissionsPage() {
               setClassId(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Classes</option>
             {classes.map((c) => (
@@ -171,7 +171,7 @@ export default function TeacherSubmissionsPage() {
               setStatusFilter(e.target.value as SubmissionStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="submitted">Submitted (Pending Review)</option>
@@ -193,10 +193,10 @@ export default function TeacherSubmissionsPage() {
           description="Student lab submissions for your classes will appear here."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Submissions review table" className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">Student</th>
                   <th className="px-4 py-3">Experiment &amp; Class</th>
@@ -206,30 +206,30 @@ export default function TeacherSubmissionsPage() {
                   <th className="px-4 py-3 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {submissions.map((sub) => (
-                  <tr key={sub._id} className="hover:bg-slate-50/70">
+                  <tr key={sub._id} className="hover:bg-[#F4F8F6]/70">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-[#1B2838]">
                         {sub.studentId
                           ? `${sub.studentId.firstName} ${sub.studentId.lastName}`
                           : 'Student'}
                       </p>
-                      <p className="text-xs text-slate-500">{sub.studentId?.email ?? ''}</p>
+                      <p className="text-xs text-[#6E7F91]">{sub.studentId?.email ?? ''}</p>
                     </td>
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-800">
+                      <p className="font-medium text-[#27384B]">
                         {sub.experimentId?.title ?? 'Experiment'}
                       </p>
-                      <p className="text-xs text-slate-500">{sub.classId?.name ?? 'Class'}</p>
+                      <p className="text-xs text-[#6E7F91]">{sub.classId?.name ?? 'Class'}</p>
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-[#4E6073]">
                       {sub.observations.length} notes &middot; {sub.answers.length} answers
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge tone={subStatusTone(sub.status)} label={sub.status} />
                     </td>
-                    <td className="px-4 py-3 text-xs font-medium text-slate-900">
+                    <td className="px-4 py-3 text-xs font-medium text-[#1B2838]">
                       {sub.score !== null && sub.score !== undefined ? `${sub.score}%` : '—'}
                     </td>
                     <td className="px-4 py-3 text-right">
@@ -281,23 +281,23 @@ export default function TeacherSubmissionsPage() {
             )}
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-slate-800 uppercase">
+              <h3 className="font-semibold text-[#27384B] uppercase">
                 Student Observations ({activeSubmission.observations.length})
               </h3>
               {activeSubmission.observations.length === 0 ? (
-                <p className="rounded-lg bg-slate-50 p-3 text-slate-500">
+                <p className="rounded-lg bg-[#F8FBF9] p-3 text-[#6E7F91]">
                   No observations recorded.
                 </p>
               ) : (
-                <ul className="space-y-1.5 rounded-lg bg-slate-50 p-3">
+                <ul className="space-y-1.5 rounded-lg bg-[#F8FBF9] p-3">
                   {activeSubmission.observations.map((obs, idx) => (
                     <li key={idx} className="flex items-start justify-between gap-2">
-                      <span className="text-slate-800">
-                        <span className="font-mono text-slate-500">[{obs.timestamp}]</span>{' '}
+                      <span className="text-[#27384B]">
+                        <span className="font-mono text-[#6E7F91]">[{obs.timestamp}]</span>{' '}
                         {obs.note}
                       </span>
                       {obs.metric && (
-                        <span className="shrink-0 rounded bg-white px-2 py-0.5 font-medium text-slate-700">
+                        <span className="shrink-0 rounded bg-white px-2 py-0.5 font-medium text-[#3B4D61]">
                           {obs.metric}
                         </span>
                       )}
@@ -308,19 +308,19 @@ export default function TeacherSubmissionsPage() {
             </div>
 
             <div className="space-y-2">
-              <h3 className="font-semibold text-slate-800 uppercase">
+              <h3 className="font-semibold text-[#27384B] uppercase">
                 Submitted Answers ({activeSubmission.answers.length})
               </h3>
               {activeSubmission.answers.length === 0 ? (
-                <p className="rounded-lg bg-slate-50 p-3 text-slate-500">
+                <p className="rounded-lg bg-[#F8FBF9] p-3 text-[#6E7F91]">
                   No written answers submitted.
                 </p>
               ) : (
                 <div className="space-y-2">
                   {activeSubmission.answers.map((item, idx) => (
-                    <div key={idx} className="rounded-lg border border-slate-200 p-3">
-                      <p className="font-medium text-slate-900">{item.question}</p>
-                      <p className="mt-1 text-slate-700">{item.answer}</p>
+                    <div key={idx} className="rounded-lg border border-[#E1EAE4] p-3">
+                      <p className="font-medium text-[#1B2838]">{item.question}</p>
+                      <p className="mt-1 text-[#3B4D61]">{item.answer}</p>
                     </div>
                   ))}
                 </div>
@@ -329,16 +329,16 @@ export default function TeacherSubmissionsPage() {
 
             {activeSubmission.conclusion && (
               <div className="space-y-1">
-                <h3 className="font-semibold text-slate-800 uppercase">Student Conclusion</h3>
-                <p className="rounded-lg bg-slate-50 p-3 text-slate-700">
+                <h3 className="font-semibold text-[#27384B] uppercase">Student Conclusion</h3>
+                <p className="rounded-lg bg-[#F8FBF9] p-3 text-[#3B4D61]">
                   {activeSubmission.conclusion}
                 </p>
               </div>
             )}
 
-            <div className="grid gap-3 border-t border-slate-200 pt-3 sm:grid-cols-4">
+            <div className="grid gap-3 border-t border-[#E1EAE4] pt-3 sm:grid-cols-4">
               <div className="space-y-1 sm:col-span-3">
-                <label htmlFor="rev-feedback" className="block font-medium text-slate-700">
+                <label htmlFor="rev-feedback" className="block font-medium text-[#3B4D61]">
                   Teacher Feedback
                 </label>
                 <textarea
@@ -349,12 +349,12 @@ export default function TeacherSubmissionsPage() {
                   value={feedback}
                   onChange={(e) => setFeedback(e.target.value)}
                   placeholder="Provide specific feedback on methodology, accuracy, and conclusion..."
-                  className="w-full rounded-lg border border-slate-300 p-2.5 text-sm text-slate-900"
+                  className="w-full rounded-lg border border-[#CDDBD2] p-2.5 text-sm text-[#1B2838]"
                 />
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="rev-score" className="block font-medium text-slate-700">
+                <label htmlFor="rev-score" className="block font-medium text-[#3B4D61]">
                   Score (0–100)
                 </label>
                 <input
@@ -365,12 +365,12 @@ export default function TeacherSubmissionsPage() {
                   value={score}
                   onChange={(e) => setScore(e.target.value)}
                   placeholder="Optional"
-                  className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm text-slate-900"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm text-[#1B2838]"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+            <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
               <Button
                 variant="outline"
                 size="sm"

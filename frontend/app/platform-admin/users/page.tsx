@@ -221,7 +221,7 @@ export default function PlatformUsersPage() {
         <CardContent className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -233,7 +233,7 @@ export default function PlatformUsersPage() {
               }}
               placeholder="Search name or email..."
               aria-label="Search users"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -244,7 +244,7 @@ export default function PlatformUsersPage() {
               setSchoolFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Schools</option>
             {schools.map((s) => (
@@ -261,7 +261,7 @@ export default function PlatformUsersPage() {
               setRoleFilter(e.target.value as UserRole | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Roles</option>
             <option value="student">Student</option>
@@ -277,7 +277,7 @@ export default function PlatformUsersPage() {
               setStatusFilter(e.target.value as UserStatus | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -297,10 +297,10 @@ export default function PlatformUsersPage() {
           description="Adjust your search or role filters, or invite a new user."
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Platform users table" className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">User</th>
                   <th className="px-4 py-3">Role</th>
@@ -309,19 +309,19 @@ export default function PlatformUsersPage() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {users.map((u) => (
-                  <tr key={u.id} className="hover:bg-slate-50/70">
+                  <tr key={u.id} className="hover:bg-[#F4F8F6]/70">
                     <td className="px-4 py-3">
-                      <p className="font-medium text-slate-900">
+                      <p className="font-medium text-[#1B2838]">
                         {u.firstName} {u.lastName}
                       </p>
-                      <p className="text-xs text-slate-500">{u.email}</p>
+                      <p className="text-xs text-[#6E7F91]">{u.email}</p>
                     </td>
-                    <td className="px-4 py-3 text-xs font-medium text-slate-700">
+                    <td className="px-4 py-3 text-xs font-medium text-[#3B4D61]">
                       {ROLE_LABELS[u.role]}
                     </td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
+                    <td className="px-4 py-3 text-xs text-[#4E6073]">
                       {u.school?.name ?? (u.role === 'platform_admin' ? 'Global' : '—')}
                     </td>
                     <td className="px-4 py-3">
@@ -393,7 +393,7 @@ export default function PlatformUsersPage() {
 
           {!editingUser && (
             <div className="space-y-1">
-              <label htmlFor="u-email" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="u-email" className="block text-xs font-medium text-[#3B4D61]">
                 Email Address
               </label>
               <input
@@ -402,14 +402,14 @@ export default function PlatformUsersPage() {
                 required
                 value={formState.email}
                 onChange={(e) => setFormState((s) => ({ ...s, email: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           )}
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="u-first" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="u-first" className="block text-xs font-medium text-[#3B4D61]">
                 First Name
               </label>
               <input
@@ -417,11 +417,11 @@ export default function PlatformUsersPage() {
                 required
                 value={formState.firstName}
                 onChange={(e) => setFormState((s) => ({ ...s, firstName: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
             <div className="space-y-1">
-              <label htmlFor="u-last" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="u-last" className="block text-xs font-medium text-[#3B4D61]">
                 Last Name
               </label>
               <input
@@ -429,21 +429,21 @@ export default function PlatformUsersPage() {
                 required
                 value={formState.lastName}
                 onChange={(e) => setFormState((s) => ({ ...s, lastName: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="u-role" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="u-role" className="block text-xs font-medium text-[#3B4D61]">
                 Role
               </label>
               <select
                 id="u-role"
                 value={formState.role}
                 onChange={(e) => setFormState((s) => ({ ...s, role: e.target.value as UserRole }))}
-                className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
               >
                 <option value="student">Student</option>
                 <option value="teacher">Teacher</option>
@@ -454,7 +454,7 @@ export default function PlatformUsersPage() {
 
             {formState.role !== 'platform_admin' && (
               <div className="space-y-1">
-                <label htmlFor="u-school" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="u-school" className="block text-xs font-medium text-[#3B4D61]">
                   Assigned School
                 </label>
                 <select
@@ -462,7 +462,7 @@ export default function PlatformUsersPage() {
                   required
                   value={formState.schoolId}
                   onChange={(e) => setFormState((s) => ({ ...s, schoolId: e.target.value }))}
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
                 >
                   <option value="">Select school...</option>
                   {schools.map((s) => (
@@ -476,20 +476,20 @@ export default function PlatformUsersPage() {
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="u-grade" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="u-grade" className="block text-xs font-medium text-[#3B4D61]">
               Grade / Department (optional)
             </label>
             <input
               id="u-grade"
               value={formState.gradeOrSubject}
               onChange={(e) => setFormState((s) => ({ ...s, gradeOrSubject: e.target.value }))}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           {!editingUser && (
             <div className="space-y-1">
-              <label htmlFor="u-password" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="u-password" className="block text-xs font-medium text-[#3B4D61]">
                 Initial Password (leave blank to send an invitation token)
               </label>
               <input
@@ -498,12 +498,12 @@ export default function PlatformUsersPage() {
                 value={formState.password}
                 onChange={(e) => setFormState((s) => ({ ...s, password: e.target.value }))}
                 placeholder="Optional — min 8 chars, upper, lower, number"
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
           )}
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setFormOpen(false)}>
               Close
             </Button>
@@ -522,15 +522,15 @@ export default function PlatformUsersPage() {
         subtitle={selectedUser?.email}
       >
         {selectedUser ? (
-          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-slate-50 p-4 text-xs">
+          <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[#F8FBF9] p-4 text-xs">
             <div>
-              <dt className="text-slate-500">Role</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">
+              <dt className="text-[#6E7F91]">Role</dt>
+              <dd className="mt-0.5 font-medium text-[#1B2838]">
                 {ROLE_LABELS[selectedUser.role]}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Status</dt>
+              <dt className="text-[#6E7F91]">Status</dt>
               <dd className="mt-0.5">
                 <StatusBadge
                   tone={userStatusTone(selectedUser.status)}
@@ -539,32 +539,32 @@ export default function PlatformUsersPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">School</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">
+              <dt className="text-[#6E7F91]">School</dt>
+              <dd className="mt-0.5 font-medium text-[#1B2838]">
                 {selectedUser.school?.name ?? 'Global Platform'}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Grade / Subject</dt>
-              <dd className="mt-0.5 font-medium text-slate-900">
+              <dt className="text-[#6E7F91]">Grade / Subject</dt>
+              <dd className="mt-0.5 font-medium text-[#1B2838]">
                 {selectedUser.gradeOrSubject || '—'}
               </dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-slate-500">Bio</dt>
-              <dd className="mt-0.5 text-slate-700">{selectedUser.bio || 'No bio provided.'}</dd>
+              <dt className="text-[#6E7F91]">Bio</dt>
+              <dd className="mt-0.5 text-[#3B4D61]">{selectedUser.bio || 'No bio provided.'}</dd>
             </div>
             <div>
-              <dt className="text-slate-500">Last Login</dt>
-              <dd className="mt-0.5 text-slate-700">
+              <dt className="text-[#6E7F91]">Last Login</dt>
+              <dd className="mt-0.5 text-[#3B4D61]">
                 {selectedUser.lastLoginAt
                   ? new Date(selectedUser.lastLoginAt).toLocaleString()
                   : 'Never'}
               </dd>
             </div>
             <div>
-              <dt className="text-slate-500">Created</dt>
-              <dd className="mt-0.5 text-slate-700">
+              <dt className="text-[#6E7F91]">Created</dt>
+              <dd className="mt-0.5 text-[#3B4D61]">
                 {new Date(selectedUser.createdAt).toLocaleDateString()}
               </dd>
             </div>

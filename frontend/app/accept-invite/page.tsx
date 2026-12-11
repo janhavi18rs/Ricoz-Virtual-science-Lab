@@ -42,36 +42,36 @@ function AcceptInviteForm() {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="vsl-shell-bg flex min-h-dvh items-center justify-center px-4 py-12">
       <div className="w-full max-w-md">
-        <Card elevated>
-          <CardHeader>
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
+        <Card elevated className="overflow-hidden p-0 sm:p-0">
+          <CardHeader className="mb-0 border-b border-[#E3EFE8] bg-gradient-to-r from-[#EAF5F0] via-[#F4F9F6] to-white px-6 py-4">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#CAE2D5] bg-white text-[#2E8B68]">
                 <KeyRound className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
                 <CardTitle>Activate Invited Account</CardTitle>
-                <p className="text-xs text-slate-500">
+                <p className="text-xs text-[#6E7F91]">
                   Enter your invitation token and choose a strong password.
                 </p>
               </div>
             </div>
           </CardHeader>
 
-          <CardContent>
+          <CardContent className="p-6">
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
               {error && (
                 <div
                   role="alert"
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-800"
+                  className="rounded-xl border border-[#F4CFD5] bg-[#FDF0F2] px-3.5 py-2.5 text-xs font-medium text-[#9C3244]"
                 >
                   {error}
                 </div>
               )}
 
               <div className="space-y-1.5">
-                <label htmlFor="invite-token" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="invite-token" className="block text-xs font-semibold text-[#1B2838]">
                   Invitation Token
                 </label>
                 <input
@@ -81,12 +81,12 @@ function AcceptInviteForm() {
                   value={token}
                   onChange={(e) => setToken(e.target.value)}
                   placeholder="Paste invitation token"
-                  className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                  className="vsl-input h-10 w-full px-3 text-sm"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="new-password" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="new-password" className="block text-xs font-semibold text-[#1B2838]">
                   Password (min 8 chars, upper, lower, number)
                 </label>
                 <input
@@ -96,7 +96,7 @@ function AcceptInviteForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="Create a strong password"
-                  className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-sky-500 focus:outline-none"
+                  className="vsl-input h-10 w-full px-3 text-sm"
                 />
               </div>
 
@@ -106,8 +106,8 @@ function AcceptInviteForm() {
             </form>
           </CardContent>
 
-          <CardFooter className="text-xs text-slate-500">
-            <Link href="/login" className="font-medium text-sky-700 hover:underline">
+          <CardFooter className="mt-0 bg-[#F8FBF9] px-6 py-3.5 text-xs text-[#6E7F91]">
+            <Link href="/login" className="font-semibold text-[#247154] hover:underline">
               &larr; Back to Sign In
             </Link>
           </CardFooter>
@@ -121,7 +121,7 @@ export default function AcceptInvitePage() {
   return (
     <React.Suspense
       fallback={
-        <div className="flex min-h-dvh items-center justify-center bg-slate-50 text-sm text-slate-500">
+        <div className="vsl-shell-bg flex min-h-dvh items-center justify-center text-sm text-[#4E6073]">
           Loading invitation form...
         </div>
       }

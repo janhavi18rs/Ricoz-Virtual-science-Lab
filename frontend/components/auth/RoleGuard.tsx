@@ -30,11 +30,11 @@ export function RoleGuard({ allowedRoles, children }: RoleGuardProps) {
 
   if (loading || !user || !allowedRoles.includes(user.role)) {
     return (
-      <div className="flex min-h-[50dvh] items-center justify-center p-6">
-        <div className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm text-slate-600 shadow-xs">
+      <div className="vsl-shell-bg flex min-h-dvh items-center justify-center p-6">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E1EAE4] bg-white px-5 py-4 text-sm text-[#4E6073] shadow-[0_4px_20px_-6px_rgba(22,42,35,0.06)]">
           <span
             aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-sky-600 border-t-transparent"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-[#2E8B68] border-t-transparent"
           />
           <span>Verifying session and role permissions...</span>
         </div>

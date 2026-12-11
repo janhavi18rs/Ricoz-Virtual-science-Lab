@@ -187,7 +187,7 @@ function AssignmentsContent() {
         <CardContent className="grid gap-3 sm:grid-cols-3">
           <div className="relative">
             <Search
-              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-slate-400"
+              className="pointer-events-none absolute top-2.5 left-3 h-4 w-4 text-[#7D8E9E]"
               aria-hidden="true"
             />
             <input
@@ -199,7 +199,7 @@ function AssignmentsContent() {
               }}
               placeholder="Search assignment title..."
               aria-label="Search assignments"
-              className="h-9 w-full rounded-lg border border-slate-300 bg-white pr-3 pl-9 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white pr-3 pl-9 text-sm"
             />
           </div>
 
@@ -210,7 +210,7 @@ function AssignmentsContent() {
               setClassFilter(e.target.value);
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Your Classes</option>
             {classes.map((c) => (
@@ -227,7 +227,7 @@ function AssignmentsContent() {
               setStatusFilter(e.target.value as 'active' | 'closed' | '');
               setPage(1);
             }}
-            className="h-9 rounded-lg border border-slate-300 bg-white px-3 text-sm"
+            className="h-9 rounded-lg border border-[#CDDBD2] bg-white px-3 text-sm"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -251,10 +251,10 @@ function AssignmentsContent() {
           }
         />
       ) : (
-        <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xs">
+        <div className="overflow-hidden rounded-xl border border-[#E1EAE4] bg-white shadow-xs">
           <div tabIndex={0} role="region" aria-label="Assignments table" className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600 uppercase">
+              <thead className="border-b border-[#E1EAE4] bg-[#F8FBF9] text-xs font-semibold text-[#4E6073] uppercase">
                 <tr>
                   <th className="px-4 py-3">Assignment</th>
                   <th className="px-4 py-3">Class</th>
@@ -264,33 +264,33 @@ function AssignmentsContent() {
                   <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-[#EDF3EF]">
                 {assignments.map((a) => {
                   const isOverdue = Boolean(
                     a.dueDate && new Date(a.dueDate).getTime() < Date.now() && a.status === 'active'
                   );
                   return (
-                    <tr key={a._id} className="hover:bg-slate-50/70">
+                    <tr key={a._id} className="hover:bg-[#F4F8F6]/70">
                       <td className="px-4 py-3">
-                        <p className="font-medium text-slate-900">{a.title}</p>
-                        <p className="text-xs text-slate-500">
+                        <p className="font-medium text-[#1B2838]">{a.title}</p>
+                        <p className="text-xs text-[#6E7F91]">
                           {a.experimentId?.title ?? 'Experiment'}
                         </p>
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-700">
+                      <td className="px-4 py-3 text-xs text-[#3B4D61]">
                         {a.classId?.name ?? '—'}
                       </td>
                       <td className="px-4 py-3 text-xs">
                         {a.dueDate ? (
-                          <span className={isOverdue ? 'font-semibold text-rose-600' : 'text-slate-700'}>
+                          <span className={isOverdue ? 'font-semibold text-rose-600' : 'text-[#3B4D61]'}>
                             {new Date(a.dueDate).toLocaleDateString()}
                             {isOverdue ? ' (Past due)' : ''}
                           </span>
                         ) : (
-                          <span className="text-slate-400">No due date</span>
+                          <span className="text-[#7D8E9E]">No due date</span>
                         )}
                       </td>
-                      <td className="px-4 py-3 text-xs text-slate-700">
+                      <td className="px-4 py-3 text-xs text-[#3B4D61]">
                         {a.submissionsCount ?? 0} / {a.enrolledStudentsCount ?? 0} submitted (
                         {a.reviewedCount ?? 0} reviewed)
                       </td>
@@ -350,7 +350,7 @@ function AssignmentsContent() {
           {!editing && (
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <label htmlFor="as-class" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="as-class" className="block text-xs font-medium text-[#3B4D61]">
                   Target Class
                 </label>
                 <select
@@ -358,7 +358,7 @@ function AssignmentsContent() {
                   required
                   value={formState.classId}
                   onChange={(e) => setFormState((f) => ({ ...f, classId: e.target.value }))}
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
                 >
                   <option value="">Select class...</option>
                   {classes.map((c) => (
@@ -370,7 +370,7 @@ function AssignmentsContent() {
               </div>
 
               <div className="space-y-1">
-                <label htmlFor="as-exp" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="as-exp" className="block text-xs font-medium text-[#3B4D61]">
                   Experiment
                 </label>
                 <select
@@ -385,7 +385,7 @@ function AssignmentsContent() {
                       title: f.title || (exp ? `${exp.title} Assignment` : ''),
                     }));
                   }}
-                  className="h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] bg-white px-2.5 text-sm"
                 >
                   <option value="">Select experiment...</option>
                   {experiments.map((exp) => (
@@ -399,7 +399,7 @@ function AssignmentsContent() {
           )}
 
           <div className="space-y-1">
-            <label htmlFor="as-title" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="as-title" className="block text-xs font-medium text-[#3B4D61]">
               Assignment Title
             </label>
             <input
@@ -407,13 +407,13 @@ function AssignmentsContent() {
               required
               value={formState.title}
               onChange={(e) => setFormState((f) => ({ ...f, title: e.target.value }))}
-              className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+              className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
             />
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="space-y-1">
-              <label htmlFor="as-due" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="as-due" className="block text-xs font-medium text-[#3B4D61]">
                 Due Date
               </label>
               <input
@@ -421,13 +421,13 @@ function AssignmentsContent() {
                 type="date"
                 value={formState.dueDate}
                 onChange={(e) => setFormState((f) => ({ ...f, dueDate: e.target.value }))}
-                className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
               />
             </div>
 
             {!editing && (
               <div className="space-y-1">
-                <label htmlFor="as-score" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="as-score" className="block text-xs font-medium text-[#3B4D61]">
                   Max Score
                 </label>
                 <input
@@ -439,14 +439,14 @@ function AssignmentsContent() {
                   onChange={(e) =>
                     setFormState((f) => ({ ...f, maxScore: Number(e.target.value) }))
                   }
-                  className="h-9 w-full rounded-lg border border-slate-300 px-3 text-sm"
+                  className="h-9 w-full rounded-lg border border-[#CDDBD2] px-3 text-sm"
                 />
               </div>
             )}
           </div>
 
           <div className="space-y-1">
-            <label htmlFor="as-inst" className="block text-xs font-medium text-slate-700">
+            <label htmlFor="as-inst" className="block text-xs font-medium text-[#3B4D61]">
               Custom Teacher Instructions
             </label>
             <textarea
@@ -455,11 +455,11 @@ function AssignmentsContent() {
               value={formState.instructions}
               onChange={(e) => setFormState((f) => ({ ...f, instructions: e.target.value }))}
               placeholder="Specify required trials, variables to test, or analysis questions..."
-              className="w-full rounded-lg border border-slate-300 p-2.5 text-sm"
+              className="w-full rounded-lg border border-[#CDDBD2] p-2.5 text-sm"
             />
           </div>
 
-          <div className="flex justify-end gap-2 border-t border-slate-100 pt-3">
+          <div className="flex justify-end gap-2 border-t border-[#EDF3EF] pt-3">
             <Button variant="outline" size="sm" onClick={() => setModalOpen(false)}>
               Cancel
             </Button>
