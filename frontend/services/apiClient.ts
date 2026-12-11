@@ -34,8 +34,31 @@ interface RequestOptions extends Omit<RequestInit, 'body'> {
   skipAuthRefresh?: boolean;
 }
 
-const SKIP_REFRESH_PATHS = ['/auth/login', '/auth/refresh', '/auth/accept-invite'];
+const SKIP_REFRESH_PATHS = [
+  '/auth/login',
+  '/auth/refresh',
+  '/auth/accept-invite',
+  '/auth/change-password',
+];
 let inflightRefresh: Promise<boolean> | null = null;
+const sessionExpiredListeners = new Set<() => void>();
+
+export function subscribeSessionExpired(listener: () => void): () => void {
+  sessionExpiredListeners.add(listener);
+  return () => {
+    sessionExpiredListeners.delete(listener);
+  };
+}
+
+function notifySessionExpired(): void {
+  for (const listener of sessionExpiredListeners) {
+    try {
+      listener();
+    } catch {
+      // Ignore individual subscriber cleanup errors
+    }
+  }
+}
 
 async function attemptSessionRefresh(): Promise<boolean> {
   if (inflightRefresh) {
@@ -92,6 +115,8 @@ export async function apiRequest<T>(
     const refreshed = await attemptSessionRefresh();
     if (refreshed) {
       response = await executeFetch();
+    } else {
+      notifySessionExpired();
     }
   }
 
@@ -142,6 +167,8 @@ export async function downloadAuthenticatedCsv(path: string, filename: string): 
         method: 'GET',
         credentials: 'include',
       });
+    } else {
+      notifySessionExpired();
     }
   }
 

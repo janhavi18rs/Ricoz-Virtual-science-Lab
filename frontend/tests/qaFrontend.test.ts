@@ -12,6 +12,7 @@ import { Button } from '../components/ui/Button';
 import { EmptyState, ErrorState, LoadingState } from '../components/ui/StateNotice';
 import { StatusBadge } from '../components/ui/StatusBadge';
 import { enzymeKineticsEngine } from '../simulations/biology/enzymeKineticsEngine';
+import { apiRequest, subscribeSessionExpired } from '../services/apiClient';
 import { titrationEngine } from '../simulations/chemistry/titrationEngine';
 import { ohmsLawEngine } from '../simulations/physics/ohmsLawEngine';
 import { pendulumEngine } from '../simulations/physics/pendulumEngine';
@@ -192,6 +193,86 @@ describe('QA Frontend: Navigation, Security, Simulations & Reusable UI Component
         expect(html).toContain('Record Observation');
         expect(html).toContain('Reset');
         expect(html).toContain('Restart');
+      }
+    });
+  });
+
+  describe('Session Refresh & Expiry Notification', () => {
+    it('retries silently on refresh success, notifies on failed refresh, and skips refresh on change-password', async () => {
+      const originalFetch = globalThis.fetch;
+      let expiredCount = 0;
+      const unsubscribe = subscribeSessionExpired(() => {
+        expiredCount += 1;
+      });
+
+      try {
+        // 1. 401 -> /auth/refresh 200 -> retry 200 (no session-expired event)
+        let reportsCalls = 0;
+        globalThis.fetch = (async (input: RequestInfo | URL) => {
+          const url = String(input);
+          if (url.endsWith('/auth/refresh')) {
+            return new Response(JSON.stringify({ success: true, data: {} }), {
+              status: 200,
+              headers: { 'content-type': 'application/json' },
+            });
+          }
+          reportsCalls += 1;
+          if (reportsCalls === 1) {
+            return new Response(
+              JSON.stringify({
+                success: false,
+                error: { code: 'UNAUTHORIZED', message: 'Authentication required' },
+              }),
+              { status: 401, headers: { 'content-type': 'application/json' } }
+            );
+          }
+          return new Response(JSON.stringify({ success: true, data: { ok: true } }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          });
+        }) as typeof fetch;
+
+        const refreshedOk = await apiRequest<{ ok: boolean }>('/student/reports');
+        expect(refreshedOk.body.data.ok).toBe(true);
+        expect(expiredCount).toBe(0);
+
+        // 2. 401 -> /auth/refresh 401 -> notifies session-expired listener once
+        globalThis.fetch = (async () =>
+          new Response(
+            JSON.stringify({
+              success: false,
+              error: { code: 'UNAUTHORIZED', message: 'Authentication required' },
+            }),
+            { status: 401, headers: { 'content-type': 'application/json' } }
+          )) as typeof fetch;
+
+        await expect(apiRequest('/student/reports')).rejects.toThrow('Authentication required');
+        expect(expiredCount).toBe(1);
+
+        // 3. 401 on /auth/change-password skips refresh and preserves auth state
+        let refreshCalled = false;
+        globalThis.fetch = (async (input: RequestInfo | URL) => {
+          if (String(input).endsWith('/auth/refresh')) refreshCalled = true;
+          return new Response(
+            JSON.stringify({
+              success: false,
+              error: { code: 'INVALID_CREDENTIALS', message: 'Current password is incorrect' },
+            }),
+            { status: 401, headers: { 'content-type': 'application/json' } }
+          );
+        }) as typeof fetch;
+
+        await expect(
+          apiRequest('/auth/change-password', {
+            method: 'PATCH',
+            body: { currentPassword: 'wrong', newPassword: 'Password123!' },
+          })
+        ).rejects.toThrow('Current password is incorrect');
+        expect(refreshCalled).toBe(false);
+        expect(expiredCount).toBe(1);
+      } finally {
+        unsubscribe();
+        globalThis.fetch = originalFetch;
       }
     });
   });

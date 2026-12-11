@@ -10,10 +10,12 @@ process.env.JWT_REFRESH_SECRET = 'test-refresh-secret-key-at-least-32-chars';
 
 import { createApp } from '../src/app';
 import { connectDatabase, disconnectDatabase } from '../src/config/database';
+import { env } from '../src/config/env';
 import { createAuthRateLimiter } from '../src/middleware/rateLimiter';
 import { School } from '../src/models/school.model';
 import { User } from '../src/models/user.model';
 import { hashPassword } from '../src/services/auth.service';
+import { parseDurationToMs } from '../src/utils/authTokens';
 
 describe('Authentication, RBAC, Multi-Tenancy & User Management', () => {
   const app = createApp({
@@ -137,12 +139,23 @@ describe('Authentication, RBAC, Multi-Tenancy & User Management', () => {
 
       const setCookies = res.headers['set-cookie'] as unknown as string[];
       expect(Array.isArray(setCookies)).toBe(true);
-      expect(setCookies.some((c) => c.includes('vsl_access_token=') && c.includes('HttpOnly'))).toBe(
-        true
+      const accessCookie = setCookies.find(
+        (c) => c.includes('vsl_access_token=') && c.includes('HttpOnly')
       );
+      expect(accessCookie).toBeTruthy();
+      const expectedMaxAgeSec = Math.floor(
+        parseDurationToMs(env.JWT_ACCESS_EXPIRES_IN, 2 * 60 * 60 * 1000) / 1000
+      );
+      expect(accessCookie).toContain(`Max-Age=${expectedMaxAgeSec}`);
       expect(setCookies.some((c) => c.includes('vsl_refresh_token=') && c.includes('HttpOnly'))).toBe(
         true
       );
+
+      expect(parseDurationToMs('15m', 1000)).toBe(15 * 60 * 1000);
+      expect(parseDurationToMs('2h', 1000)).toBe(2 * 60 * 60 * 1000);
+      expect(parseDurationToMs('7d', 1000)).toBe(7 * 24 * 60 * 60 * 1000);
+      expect(parseDurationToMs('120', 1000)).toBe(120 * 1000);
+      expect(parseDurationToMs('invalid', 5000)).toBe(5000);
     });
 
     it('rejects invalid credentials with generic 401 and invalid format with 400', async () => {

@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import { subscribeSessionExpired } from '@/services/apiClient';
 import {
   getCurrentUserRequest,
   loginRequest,
@@ -39,6 +40,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     void refreshUser();
   }, [refreshUser]);
+
+  React.useEffect(() => {
+    return subscribeSessionExpired(() => {
+      setUser(null);
+    });
+  }, []);
 
   const login = React.useCallback(async (email: string, password: string): Promise<AuthUser> => {
     const loggedInUser = await loginRequest(email, password);
