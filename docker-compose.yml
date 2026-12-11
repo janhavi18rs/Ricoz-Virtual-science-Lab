@@ -1,0 +1,14 @@
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: ricoz-labint-mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_DATABASE: virtual_science_lab
+    volumes:
+      - mongodb_data:/data/db
+
+volumes:
+  mongodb_data:

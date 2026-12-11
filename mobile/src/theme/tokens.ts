@@ -1,0 +1,45 @@
+export const COLORS = {
+  bg: '#f8fafc',
+  surface: '#ffffff',
+  surfaceMuted: '#f1f5f9',
+  border: '#e2e8f0',
+  borderStrong: '#cbd5e1',
+  text: '#0f172a',
+  textSecondary: '#475569',
+  textMuted: '#64748b',
+  primary: '#0284c7',
+  primaryDark: '#0369a1',
+  primarySoft: '#e0f2fe',
+  primaryBorder: '#bae6fd',
+  emerald: '#059669',
+  emeraldSoft: '#ecfdf5',
+  emeraldBorder: '#a7f3d0',
+  emeraldText: '#065f46',
+  amber: '#d97706',
+  amberSoft: '#fffbeb',
+  amberBorder: '#fde68a',
+  amberText: '#92400e',
+  rose: '#e11d48',
+  roseSoft: '#fff1f2',
+  roseBorder: '#fecdd3',
+  roseText: '#9f1239',
+  indigo: '#4f46e5',
+  indigoSoft: '#eef2ff',
+  indigoBorder: '#c7d2fe',
+} as const;
+
+export const SPACING = {
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 20,
+  xxl: 24,
+} as const;
+
+export const RADIUS = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  pill: 999,
+} as const;

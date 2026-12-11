@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/next-env.d.ts
+.next/
+*.tsbuildinfo
+
+# Backend build & logs
+backend/dist/
+backend/logs/
+*.log
+npm-debug.log*
+
+# Environment variables
+.env
+.env*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+mobile/.env
+mobile/.expo/
+
+# Testing & coverage
+coverage/
+.nyc_output/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
