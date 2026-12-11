@@ -157,7 +157,7 @@ function LoginForm() {
             <Link href="/accept-invite" className="font-semibold text-[#247154] hover:underline">
               Have an invite token?
             </Link>
-            <Link href="/" className="font-medium hover:text-[#1B2838] hover:underline">
+            <Link href="/platform-status" className="font-medium hover:text-[#1B2838] hover:underline">
               Platform Status
             </Link>
           </CardFooter>

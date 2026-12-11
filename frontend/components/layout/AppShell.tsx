@@ -4,6 +4,7 @@ import {
   Activity,
   Atom,
   FlaskConical,
+  Home,
   LogIn,
   LogOut,
   Menu,
@@ -64,7 +65,10 @@ export function AppShell({ children, pageTitle, pageSubtitle, eyebrow }: AppShel
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
   const navItems: NavItem[] = React.useMemo(() => {
-    const items: NavItem[] = [{ href: '/', label: 'Platform Overview', icon: Activity }];
+    const items: NavItem[] = [
+      { href: '/', label: 'Home', icon: Home },
+      { href: '/platform-status', label: 'Platform Status', icon: Activity },
+    ];
 
     if (user) {
       items.push({
