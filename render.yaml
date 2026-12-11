@@ -14,7 +14,7 @@ services:
       - key: TRUST_PROXY
         value: "true"
       - key: COOKIE_SAME_SITE
-        value: none
+        value: lax
       - key: LOG_LEVEL
         value: info
       - key: MONGODB_URI

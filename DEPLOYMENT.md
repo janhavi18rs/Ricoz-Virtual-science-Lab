@@ -55,10 +55,13 @@
 
 ## 4. Hosting Options
 
-### Option A: Render Blueprint (`render.yaml`) + Vercel
-1. Deploy the Express API using `render.yaml` (`rootDir: backend`, build `npm ci && npm run build`, start `npm run start`, health check `/api/v1/health`).
-2. Deploy `frontend/` to Vercel (set Root Directory to `frontend`), configure `NEXT_PUBLIC_API_BASE_URL` and `JWT_ACCESS_SECRET`.
-3. If Vercel (`*.vercel.app`) and Render (`*.onrender.com`) have different domains, set `COOKIE_SAME_SITE=none` and `CORS_ORIGIN=https://<your-vercel-domain>` on the backend so `HttpOnly` auth cookies work cleanly over HTTPS.
+### Option A: Render (`backend/`) + Vercel (`frontend/` with First-Party `/api/v1` Proxy)
+1. Deploy `backend/` as a Web Service on Render (Root Directory `backend`, build `npm ci && npm run build`, start `npm run start`, health check `/api/v1/health`).
+2. Deploy `frontend/` to Vercel (Root Directory `frontend`), setting:
+   - `NEXT_PUBLIC_API_BASE_URL=/api/v1`
+   - `BACKEND_INTERNAL_URL=https://<your-render-service>.onrender.com` (used by `next.config.ts` `rewrites()` to proxy `/api/v1/:path*` to Render)
+   - `JWT_ACCESS_SECRET=<exact same secret as Render>`
+3. On Render, set `COOKIE_SAME_SITE=lax`, `TRUST_PROXY=true`, and `CORS_ORIGIN=https://<your-vercel-domain>.vercel.app`. Because `/api/v1/*` is served through Vercel's origin, `HttpOnly` auth cookies stay first-party on `*.vercel.app` so both client API calls and Next.js `middleware.ts` work cleanly without a custom domain.
 
 ### Option B: Docker Containers
 ```bash
